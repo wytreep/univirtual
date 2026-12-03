@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | Sprint 1 — Fundamentos | 1–16 oct 2026 | Dejar la base documental, técnica y de datos del proyecto. | UV-8, UV-25, UV-26, UV-27, UV-28, UV-29, UV-30 | Cerrado / en entrega |
 | Sprint 2 — Núcleo académico | 19–30 oct 2026 | Operar usuarios, dashboards, inscripciones y notas. | UV-9, UV-10, UV-11, UV-12, UV-13, UV-32 | Cierra el 30 oct |
-| Sprint 3 — Clases y comunicación | 2–13 nov 2026 | Videollamadas, notificaciones y mensajería directiva. | UV-16, UV-18, UV-19, UV-31 | UV-19 y UV-31 cerradas; UV-16 y UV-18 en avance anticipado |
+| Sprint 3 — Clases y comunicación | 2–13 nov 2026 | Videollamadas, notificaciones y mensajería directiva. | UV-16, UV-18, UV-19, UV-31 | Cerrado: las 4 historias completadas |
 | Sprint 4 — Reportes y cierre | 16–27 nov 2026 | Grabaciones, reportes, exportación, pruebas E2E/seguridad y documentación final. | UV-17, UV-20, UV-21, UV-33, UV-34, UV-35 | No iniciado |
 
 ---
@@ -79,8 +79,8 @@ Cualquier retraso en UV-9 impacta directamente UV-12 y UV-13. Por eso su correcc
 
 | HU | Historia | Depende de | Avance en el corte |
 |---|---|---|---|
-| UV-16 | Crear y lanzar videollamada por materia | UV-11, Jitsi Meet | 🔵 85% — API y Jitsi operativos en dashboards. |
-| UV-18 | Notificaciones internas por evento académico | UV-10/11, `notificar()` | 🔵 85% — 5 eventos y polling 30s. |
+| UV-16 | Crear y lanzar videollamada por materia | UV-11, Jitsi Meet | ✅ 100% - API, Jitsi y suite de aceptación. |
+| UV-18 | Notificaciones internas por evento académico | UV-10/11, `notificar()` | ✅ 100% - 7 eventos, polling 30s y suite. |
 | UV-19 | Mensajes del Directivo a estudiantes y profesores | UV-31 | ✅ 100% — tablas `comunicados`/`comunicado_destinatarios`, bandeja y notificación; cerrada el 19 nov 2026. |
 | UV-31 | Dashboard del Directivo | UV-8, UV-28 | ✅ 100% — resumen, segmentación por facultad, reportes, gráficas y periodo dinámico; cerrada el 26 nov 2026. |
 
@@ -119,5 +119,6 @@ Cualquier retraso en UV-9 impacta directamente UV-12 y UV-13. Por eso su correcc
 | 16 oct 2026 | Cierre del Sprint 1 | Documentos y login funcionando |
 | 30 oct 2026 | Cierre del Sprint 2 | Núcleo académico y plan de pruebas |
 | 31 oct 2026 | Corte de este avance | Esta carpeta (17 fichas) |
-| 2 nov 2026 | Inicio del Sprint 3 (ya con avance anticipado documentado) | Fichas UV-16/18/19/31 |
+| 2 nov 2026 | Inicio del Sprint 3 | Fichas UV-16/18/19/31 |
+| 3 dic 2026 | Cierre del Sprint 3 y de las suites de aceptación | 70/70 pruebas aprobadas |
 | 27 nov 2026 | Cierre del proyecto | Sprint 4 y documentación final |

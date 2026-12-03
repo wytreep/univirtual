@@ -88,7 +88,7 @@ Las correcciones 1–6 (UV-9) y la 18 (UV-19) se aplicaron en la copia **y** en 
 |---|---|
 | Sintaxis PHP de la copia | 52/52 archivos de aplicación sin errores |
 | Acceso por Apache | `http://localhost/univirtual-avance/` responde 302 al login |
-| Base importada | 21 tablas (19 base + 2 de UV-19), 9 usuarios semilla |
+| Base importada | 22 tablas de aplicación (20 base + 2 de UV-19), 9 usuarios semilla |
 | Login de los cuatro roles | 302 a su dashboard; dashboards 200 |
 | CSS del panel | 200 |
 | API de usuarios | 200 |
@@ -143,7 +143,7 @@ Las correcciones 1–6 (UV-9) y la 18 (UV-19) se aplicaron en la copia **y** en 
 - Las subidas están limitadas a 200 MB por archivo (post de 210 MB) en `.htaccess`.
 - La demo de calificación depende de la entrega de Laura en el Taller 2; si se califica en el ensayo, hay que reiniciarla con el SQL de `06-anexos/guion-edwin.md`.
 - Las historias del Sprint 3 tienen flujo verificable: videollamadas, notificaciones, mensajería del directivo (UV-19) y panel del directivo; el Sprint 4 no está incluido.
-- Si se mueve a otro equipo, hay que importar `config/database_v8.sql`, `config/migracion_uv19_comunicados.sql` y `config/fix_passwords.sql` en la base `univirtual_sprints12`.
+- Si se mueve a otro equipo, hay que importar `config/database_v8.sql` y las migraciones `migrations/000` a `005` en la base `univirtual_sprints12`.
 
 ---
 

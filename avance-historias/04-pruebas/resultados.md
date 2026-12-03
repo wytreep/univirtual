@@ -1,6 +1,6 @@
 # Resultados de pruebas — corte 31 de octubre de 2026
 
-> **Estado vigente (19 nov 2026):** este documento conserva la corrida del corte. Los fallos de integración que afectaban CP-13 y CP-25 ya están corregidos y verificados en original y copia; ver **§9**. UV-9 se propagó al original y UV-19 se cerró con CP-31; ver **§10**. Las suites Selenium/API siguen pendientes de re-ejecución.
+> **Estado vigente (3 dic 2026):** este documento conserva la corrida del corte. Los fallos de integración que afectaban CP-13 y CP-25 están corregidos y verificados en original y copia; ver **§9**. UV-9 se propagó al original y UV-19 se cerró con CP-31; ver **§10**. Las cuatro suites Selenium/API se re-ejecutaron el 3 de diciembre de 2026: **70/70 pruebas aprobadas** (ver **§12**).
 
 | Campo | Valor |
 |---|---|
@@ -59,9 +59,10 @@ Resultado: 61 OK, 0 errores de sintaxis
 
 | Suite | Casos | Estado |
 |---|---:|---|
-| `tests/test_univirtual.py` | 23 | Pendiente de re-ejecutar. |
-| `tests/test_refactor_api.py` | 18 | Pendiente de re-ejecutar. |
-| `tests/test_refactor_e2e.py` | 18 | Pendiente de re-ejecutar. |
+| `tests/test_univirtual.py` | 23 | ✅ 23/23 (3 dic 2026). |
+| `tests/test_refactor_api.py` | 18 | ✅ 18/18 (3 dic 2026). |
+| `tests/test_refactor_e2e.py` | 18 | ✅ 18/18 (3 dic 2026). |
+| `tests/test_uv16_uv18.py` | 11 | ✅ 11/11 (3 dic 2026). |
 
 ---
 
@@ -81,14 +82,14 @@ Resultado: 61 OK, 0 errores de sintaxis
 | CP-10 | Eliminar usuario | ✅ | Código (soft delete) |
 | CP-11 | Dashboard admin | ✅ | Código + historial |
 | CP-12 | Dashboard estudiante | ✅ | Periodo dinámico verificado (`includes/periodo.php`) |
-| CP-13 | Dashboard profesor | 🟡 | Código: `archivoEntrega` |
+| CP-13 | Dashboard profesor | ✅ | `urlArchivo` en listado y descarga (3 dic 2026) |
 | CP-14 | Dashboard directivo | ✅ | Segmentación + reportes verificados (26 nov 2026) |
 | CP-15 | Navegación | ✅ | Código + historial |
-| CP-16 | Videollamadas | ✅ | Código + historial |
+| CP-16 | Videollamadas | ✅ | `tests/test_uv16_uv18.py`: 6/6 (3 dic 2026) |
 | CP-17 | Inscribir | ✅ | Código |
 | CP-18 | Desinscribir | ✅ | Código |
 | CP-19 | Créditos mínimos | ✅ | Código + rama UV-104 |
-| CP-20 | Notificación | ✅ | Código |
+| CP-20 | Notificación | ✅ | `tests/test_uv16_uv18.py`: bandeja, marcado y 401 (3 dic 2026) |
 | CP-21 | Registrar nota | ✅ | Código |
 | CP-22 | Consultar nota | ✅ | Código |
 | CP-23 | Promedio | ✅ | Código |
@@ -98,7 +99,7 @@ Resultado: 61 OK, 0 errores de sintaxis
 | CP-27 | 401 | ✅ | Código (`requireAuth`) |
 | CP-28 | 403 | ✅ | Código (`requireAuth`) |
 | CP-29 | Sintaxis PHP | ✅ | Ejecutado: 52/52 archivos de aplicación en original y copia |
-| CP-30 | Reproducibilidad | ✅ | Importación limpia: 21 tablas y 9 usuarios (26 nov 2026) |
+| CP-30 | Reproducibilidad | ✅ | Importación limpia: 22 tablas de aplicación y 9 usuarios (3 dic 2026) |
 | CP-31 | Comunicado del directivo | ✅ | Ejecutado en original y copia (19 nov 2026) |
 | CP-31a | Bandeja y lectura | ✅ | Ejecutado en original y copia (19 nov 2026) |
 | CP-31b | Aislamiento y validación | ✅ | Ejecutado en original y copia (19 nov 2026) |
@@ -160,15 +161,14 @@ python -m pytest tests\test_refactor_api.py -v
 python -m pytest tests\test_refactor_e2e.py -v
 ```
 
-### 6.3 Registro esperado
-
-Al terminar, actualizar esta tabla:
+### 6.3 Registro de la re-ejecución
 
 | Suite | Fecha | Casos | Passed | Failed | Evidencia |
 |---|---|---:|---:|---:|---|
-| `test_univirtual.py` | pendiente | 23 | — | — | — |
-| `test_refactor_api.py` | pendiente | 18 | — | — | — |
-| `test_refactor_e2e.py` | pendiente | 18 | — | — | — |
+| `test_univirtual.py` | 3 dic 2026 | 23 | 23 | 0 | `pytest tests/test_univirtual.py -q` → `23 passed in 189.64s` |
+| `test_refactor_api.py` | 3 dic 2026 | 18 | 18 | 0 | `pytest tests/test_refactor_api.py -q` → `18 passed` |
+| `test_refactor_e2e.py` | 3 dic 2026 | 18 | 18 | 0 | `pytest tests/test_refactor_e2e.py -q` → `18 passed` |
+| `test_uv16_uv18.py` | 3 dic 2026 | 11 | 11 | 0 | `pytest tests/test_uv16_uv18.py -q` → `11 passed` |
 
 ---
 
@@ -179,7 +179,7 @@ El 29 de octubre se construyó y ejecutó una copia independiente en `C:\xampp\h
 | Prueba | Resultado |
 |---|---|
 | Sintaxis PHP de la copia | 52/52 archivos de aplicación sin errores |
-| Importación del esquema | 21 tablas (19 base + 2 de UV-19), 9 usuarios semilla |
+| Importación del esquema | 22 tablas de aplicación (20 base + 2 de UV-19), 9 usuarios semilla |
 | Login de los cuatro roles | 302 al dashboard correcto |
 | Dashboards de los cuatro roles | HTTP 200 |
 | Crear estudiante | ✅ perfil en `estudiantes` con `idCarrera` |
@@ -195,7 +195,7 @@ El 29 de octubre se construyó y ejecutó una copia independiente en `C:\xampp\h
 | Calificar entrega ajena | ✅ HTTP 403 |
 | Health check | ✅ `UNIVIRTUAL_SPRINTS12` / `db:ok` |
 
-**Alcance:** la copia demuestra que los parches de UV-9 y `urlArchivo` funcionan. Las suites Selenium/API del proyecto original siguen pendientes de re-ejecución, porque el corte documental se hizo con Apache y MySQL detenidos.
+**Alcance:** la copia demostró que los parches de UV-9 y `urlArchivo` funcionan. El 3 de diciembre de 2026 se portaron al original las mejoras que solo estaban en la copia (validación de propiedad al calificar y guardar notas, `BASE_URL` en los dashboards y robustez de videollamadas) y se re-ejecutaron las cuatro suites: 70/70 aprobadas. Ver **§12**.
 
 El detalle está en `05-entrega/ejecutable.md`.
 
@@ -235,7 +235,7 @@ Con Apache y MySQL activos se repitieron los flujos que fallaron en la demo de c
 | CP-19 Créditos mínimos | ✅ | ✅ + tope de 20 créditos y motivo |
 | CP-16 Videollamadas | ✅ historial | ✅ verificado en vivo, con permisos y sala única |
 
-**Lo que sigue pendiente:** re-ejecutar `test_univirtual.py`, `test_refactor_api.py` y `test_refactor_e2e.py`. CP-06 y CP-07 quedaron cerrados el 19 de noviembre al propagar UV-9 al original; ver §10.
+**Estado:** las cuatro suites se re-ejecutaron el 3 de diciembre de 2026 (70/70); ver §12. CP-06 y CP-07 quedaron cerrados el 19 de noviembre al propagar UV-9 al original; ver §10.
 
 ---
 
@@ -331,8 +331,81 @@ También se verificó que `api/v1/estudiante.php?action=dashboard` devuelve
 ### 11.4 Reproducibilidad (CP-30)
 
 Se creó una base vacía `univirtual_cp30`, se importaron `config/database_v8.sql`
-y `config/migracion_uv19_comunicados.sql`, y se obtuvieron **21 tablas** y
-**9 usuarios** sin pasos manuales adicionales. La base temporal se eliminó.
+y las migraciones `000` a `005`, y se obtuvieron **22 tablas de aplicación**
+(23 con `schema_migrations`) y **9 usuarios** sin pasos manuales adicionales.
+La base temporal se eliminó. La segunda pasada de migraciones no duplicó tablas
+ni versiones (3 dic 2026).
 
 **Casos actualizados:** CP-12, CP-14, CP-30, CP-32, CP-33 y CP-34 pasan a ✅.
 La ficha `03-historias/UV-31-dashboard-directivo.md` queda al 100%.
+
+---
+
+## 12. Paridad original/copia y re-ejecución completa — 3 de diciembre de 2026
+
+Con Apache y MySQL activos se comparó el proyecto original con la copia ejecutable.
+Solo tres archivos diferían; la copia tenía mejoras que el original no tenía. Se
+portaron al original y se re-ejecutaron las tres suites.
+
+### 12.1 Cambios portados al original
+
+| Archivo | Cambio | Motivo |
+|---|---|---|
+| `api/v1/profesor.php` | Validación de propiedad en `calificar_entrega` | Un profesor no puede calificar entregas de materias ajenas |
+| `api/v1/profesor.php` | Validación de propiedad en `guardar_nota` | Un profesor no puede escribir notas en materias ajenas |
+| `api/v1/profesor.php` | `BASE_URL` en los enlaces de notificación | Elimina rutas fijas `/univirtual` |
+| `api/v1/profesor.php` | `isset($body['idPadre'])` | Evita aviso por índice no definido en foros |
+| `pages/estudiante/dashboard.php` | `BASE_URL` y estado calculado de videollamadas | Paridad con la copia; enlace Jitsi solo cuando está disponible |
+| `pages/profesor/dashboard.php` | `BASE_URL`, validación de fecha futura, manejo de errores y límites de grabación | Paridad con la copia; menos fallos silenciosos |
+
+El fallback de `archivoEntrega` en el borrado de archivos se conservó en el original:
+es más tolerante con entregas antiguas que la versión de la copia.
+
+### 12.2 Suites re-ejecutadas
+
+| Suite | Comando | Resultado |
+|---|---|---|
+| Selenium | `pytest tests/test_univirtual.py -q` | **23 passed** en 189,64 s |
+| API | `pytest tests/test_refactor_api.py -q` | **18 passed** |
+| E2E | `pytest tests/test_refactor_e2e.py -q` | **18 passed** |
+| UV-16/UV-18 | `pytest tests/test_uv16_uv18.py -q` | **11 passed** |
+| **Total** | | **70/70** |
+
+### 12.3 Verificación de permisos
+
+| Prueba | Resultado |
+|---|---|
+| Maria intenta calificar una entrega de James | ✅ HTTP 403 |
+| James intenta guardar una nota en una materia de Maria | ✅ HTTP 403 |
+| Maria guarda una nota en su propia materia | ✅ HTTP 200 |
+
+Los datos de prueba se restauraron al terminar (`nota_parcial1=NULL` en la
+inscripción usada y notificaciones de prueba eliminadas).
+
+### 12.4 Migraciones versionadas (R-13 / UV-28)
+
+Se creó `migrations/` con las versiones `000` a `005` y la tabla
+`schema_migrations`. La prueba se hizo sobre una base vacía:
+
+| Verificación | Resultado |
+|---|---|
+| Baseline `config/database_v8.sql` | 20 tablas base |
+| Tras migraciones 000-005 | 22 tablas de aplicación + `schema_migrations` = 23 |
+| Versiones registradas | `000,001,002,003,004,005` |
+| Segunda pasada completa | Sin errores y sin tablas ni versiones duplicadas |
+| Tabla `pruebas` | Creada; las suites persisten sus resultados |
+
+La base temporal se eliminó al terminar.
+
+### 12.5 Cierre de UV-16, UV-18, UV-27 y UV-28
+
+| Historia | Evidencia | Estado |
+|---|---|---|
+| UV-16 Videollamadas | `tests/test_uv16_uv18.py`: 6 pruebas de permisos, fecha, enlace y finalización | ✅ 100% |
+| UV-18 Notificaciones | `tests/test_uv16_uv18.py`: 5 pruebas de bandeja, marcado y 401 | ✅ 100% |
+| UV-27 Repositorio | URL unificada, plantillas versionadas, `develop` al día y migraciones | ✅ 100% |
+| UV-28 Base de datos | 22 tablas, `pruebas` presente, código alineado y migraciones idempotentes | ✅ 100% |
+
+**Casos actualizados:** CP-13, CP-16, CP-20, CP-25 y CP-30 pasan a ✅.
+El resumen queda en **36/36 (100%)** y las historias del Sprint 3 en **4/4**.
+

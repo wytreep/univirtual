@@ -237,10 +237,11 @@ erDiagram
 | 17 | `notificaciones` | Avisos por usuario. | `idNotif` |
 | 18 | `videollamadas` | Salas Jitsi programadas. | `idVideoLlamada` |
 | 19 | `grabaciones_videollamadas` | Grabaciones asociadas. | `idGrabacion` |
-| 20 | `comunicados` | Cabecera del aviso del directivo (migración UV-19). | `idComunicado` |
-| 21 | `comunicado_destinatarios` | Fan-out y estado de lectura por usuario (migración UV-19). | `idComunicado` + `idUsuario` |
+| 20 | `pruebas` | Resultados de pytest/Selenium (SCRUM-129/130). | `idPrueba` |
+| 21 | `comunicados` | Cabecera del aviso del directivo (migración UV-19). | `idComunicado` |
+| 22 | `comunicado_destinatarios` | Fan-out y estado de lectura por usuario (migración UV-19). | `idComunicado` + `idUsuario` |
 
-**Nota:** las tablas 1–19 las crea `config/database_v8.sql`; las tablas 20–21 las crea `config/migracion_uv19_comunicados.sql`. La base en ejecución queda con 21 tablas.
+**Nota:** las tablas 1-20 las crea `config/database_v8.sql`; las tablas 21-22 las crea `migrations/001_uv19_comunicados.sql`. La base en ejecución queda con 22 tablas de aplicación, más `schema_migrations` (23 en total).
 
 ---
 
@@ -435,9 +436,9 @@ La tabla `mensajes` **no** se usa para esta mensajería: pertenece al foro por a
 
 ```text
 1. Abrir phpMyAdmin o MySQL Workbench.
-2. Ejecutar config/database_v8.sql completo (19 tablas).
-3. Ejecutar config/migracion_uv19_comunicados.sql (2 tablas de UV-19).
-4. Verificar que se crearon 21 tablas.
+2. Ejecutar config/database_v8.sql completo (20 tablas).
+3. Ejecutar migrations/000_create_schema_migrations.sql y, en orden, 001 a 005.
+4. Verificar que se crearon 22 tablas de aplicación (23 con `schema_migrations`).
 5. Regenerar hashes si el login falla:
    php -r "echo password_hash('123456', PASSWORD_BCRYPT), PHP_EOL;"
    UPDATE usuarios SET password = '<hash>' WHERE email = '<correo>';

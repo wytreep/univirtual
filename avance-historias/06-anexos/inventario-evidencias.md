@@ -49,13 +49,13 @@
 | H-06 | UV-13 Notas | `03-historias/UV-13-notas.md` | 🟡 |
 | H-07 | UV-25 Documentación | `03-historias/UV-25-documentacion.md` | ✅ |
 | H-08 | UV-26 Arquitectura | `03-historias/UV-26-arquitectura.md` | ✅ |
-| H-09 | UV-27 Repositorio | `03-historias/UV-27-repositorio.md` | 🟡 |
-| H-10 | UV-28 Base de datos | `03-historias/UV-28-base-datos.md` | 🟡 |
+| H-09 | UV-27 Repositorio | `03-historias/UV-27-repositorio.md` | ✅ |
+| H-10 | UV-28 Base de datos | `03-historias/UV-28-base-datos.md` | ✅ |
 | H-11 | UV-29 Backend | `03-historias/UV-29-backend.md` | ✅ |
 | H-12 | UV-30 Frontend | `03-historias/UV-30-frontend.md` | 🟡 |
 | H-13 | UV-32 Pruebas | `03-historias/UV-32-pruebas.md` | ✅ |
-| H-14 | UV-16 Videollamadas (Sprint 3, avance anticipado) | `03-historias/UV-16-videollamadas.md` | 🔵 85% |
-| H-15 | UV-18 Notificaciones (Sprint 3, avance anticipado) | `03-historias/UV-18-notificaciones.md` | 🔵 85% |
+| H-14 | UV-16 Videollamadas (Sprint 3, completada) | `03-historias/UV-16-videollamadas.md` | ✅ 100% |
+| H-15 | UV-18 Notificaciones (Sprint 3, completada) | `03-historias/UV-18-notificaciones.md` | ✅ 100% |
 | H-16 | UV-19 Mensajes directivo (Sprint 3, completada) | `03-historias/UV-19-mensajes-directivo.md` | ✅ 100% |
 | H-17 | UV-31 Dashboard directivo (Sprint 3, completada) | `03-historias/UV-31-dashboard-directivo.md` | ✅ 100% |
 
@@ -145,8 +145,8 @@
 | 2 | Salida de `pytest` del corte | Entorno detenido | Adjuntar log. |
 | 3 | Cobertura | No medida | Añadir `pytest-cov`. |
 | 4 | Prueba de creación de usuario | UV-9 verificado en el original y en la copia el 19 nov 2026 | Registrado en `resultados.md` §10. |
-| 5 | Importación limpia de la base | Verificada el 26 nov 2026 | CP-30: 21 tablas y 9 usuarios en base vacía. |
-| 6 | Casos CP de UV-16 y UV-18 | Avance anticipado sin suite formal | UV-19 tiene CP-31 y UV-31 tiene CP-32 a CP-34; definir los de UV-16 y UV-18 al formalizar el Sprint 3. |
+| 5 | Importación limpia de la base | Verificada el 3 dic 2026 | CP-30: 22 tablas de aplicación (23 con `schema_migrations`) y 9 usuarios. |
+| 6 | Casos CP de UV-16 y UV-18 | ✅ CP-16 y CP-20 formalizados; suite `tests/test_uv16_uv18.py` 11/11 | Verificado el 3 dic 2026. |
 
 ---
 

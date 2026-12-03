@@ -24,7 +24,7 @@
 ```
 Backend   PHP 8 POO — Arquitectura MVC de tres capas
           Patrón Singleton (PDO), Template Method, Composite
-Database  MySQL 8 - 19 tablas, FK constraints, índices
+Database  MySQL 8 - 20 tablas base, FK constraints, índices
 Frontend  React 18 SPA embebido en PHP (sin build step)
           Chart.js 4.4 para gráficas
 Reports   FPDF 1.86 para PDF nativos / HTML imprimible como fallback
@@ -47,7 +47,7 @@ Server    Apache + XAMPP (Windows) / LAMP (Linux)
 ### Paso 1 — Clonar el repositorio
 
 ```bash
-git clone https://github.com/USUARIO/univirtual.git
+git clone https://github.com/wytreep/univirtual.git
 cd univirtual
 ```
 
@@ -76,18 +76,19 @@ define('BASE_PATH', __DIR__ . '/..');
 
 ### Paso 3 — Crear la base de datos
 
-El esquema vigente es `config/database_v8.sql` (incluye facultades, carreras y
-directivos). Después de importarlo, aplica la migración de mensajería UV-19.
+El esquema vigente es `config/database_v8.sql` (20 tablas base, incluye facultades,
+carreras, directivos y la tabla `pruebas`). Después de importarlo, aplica las
+migraciones de `migrations/` en orden (000 a 005).
 
 **Opción A — MySQL Workbench:**
 1. Conexión → `localhost:3307` usuario `root`
 2. File → Open SQL Script → selecciona `config/database_v8.sql` → ejecutar todo
-3. Repite con `config/migracion_uv19_comunicados.sql`
+3. Ejecuta `migrations/000_create_schema_migrations.sql` y luego `001` a `005`
 
 **Opción B — phpMyAdmin:**
 1. `http://localhost/phpmyadmin`
 2. Importar → `config/database_v8.sql` → Ejecutar
-3. Importar → `config/migracion_uv19_comunicados.sql` → Ejecutar
+3. Importar → `migrations/000_create_schema_migrations.sql` y `001` a `005` → Ejecutar
 
 > El periodo académico se calcula dinámicamente desde la fecha del servidor
 > (`includes/periodo.php`): enero–junio = `AAAA-I`, julio–diciembre = `AAAA-II`.

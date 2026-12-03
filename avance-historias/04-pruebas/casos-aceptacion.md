@@ -42,13 +42,13 @@ La columna **Estado** refleja la verificación al corte: por ejecución históri
 |---|---|---|---|---|---|
 | CP-11 | Dashboard admin | Sesión admin | Abrir el panel. | Sidebar, métricas y acceso a usuarios/materias/inscripciones. | ✅ |
 | CP-12 | Dashboard estudiante | Sesión estudiante | Abrir el panel. | Materias, promedio, asistencia, tareas y notificaciones del periodo vigente, calculado desde la fecha del servidor. | ✅ |
-| CP-13 | Dashboard profesor | Sesión profesor | Abrir el panel. | Materias, estudiantes y entregas por calificar. | 🟡 |
+| CP-13 | Dashboard profesor | Sesión profesor | Abrir el panel. | Materias, estudiantes y entregas por calificar, con el archivo de cada entrega descargable desde `urlArchivo`. | ✅ |
 | CP-14 | Dashboard directivo | Sesión directivo | Abrir el panel y la pestaña **Reportes**. | Resumen segmentado de la facultad, docentes, estudiantes, materias y reportes por carrera, materia y profesor. | ✅ |
 | CP-15 | Navegación sin recarga | Cualquier sesión | Cambiar de sección en el sidebar. | El contenido cambia sin recargar la página. | ✅ |
-| CP-16 | Tab de videollamadas | Sesión profesor | Entrar a una materia y abrir Videollamadas. | El tab muestra el enlace Jitsi en formato correcto. | ✅ |
+| CP-16 | Tab de videollamadas | Sesión profesor | Entrar a una materia y abrir Videollamadas; crear, listar y finalizar una sesión. | El tab muestra el enlace Jitsi directo; la API valida materia propia, fecha futura y permisos, y notifica a los inscritos. | ✅ |
 
 **Observación CP-12 (resuelta):** el periodo y la semana ya no están fijos. `includes/periodo.php` calcula `AAAA-I` (enero–junio) o `AAAA-II` (julio–diciembre), el inicio institucional (tercer lunes) y la semana actual. Verificado con `2026-02-15→2026-I`, `2026-09-10→2026-II`, `2027-03-01→2027-I` y `2028-11-01→2028-II`.
-**Observación CP-13:** el listado de entregas consulta `archivoEntrega`, columna que en v8 se llama `urlArchivo`.
+**Observación CP-13 (resuelta):** el listado de entregas ya consulta `e.urlArchivo` (`api/v1/profesor.php:300`) y la descarga mantiene compatibilidad con `archivoEntrega` para registros antiguos (`api/descargar.php:97-99`). Verificado con la suite API y con una calificación real el 3 de diciembre de 2026.
 
 ---
 
@@ -59,7 +59,7 @@ La columna **Estado** refleja la verificación al corte: por ejecución históri
 | CP-17 | Inscribir estudiante | Sesión admin; estudiante y materia existentes | 1. Seleccionar estudiante. 2. Seleccionar materia. 3. Inscribir. | Inscripción creada y visible en ambos paneles. | ✅ |
 | CP-18 | Desinscribir | Inscripción existente | 1. Seleccionar la inscripción. 2. Eliminar. | La relación desaparece sin borrar usuario ni materia. | ✅ |
 | CP-19 | Créditos mínimos | Estudiante bajo el mínimo | 1. Intentar inscribir materia que excede el límite. 2. Confirmar. | El sistema bloquea y explica el motivo. | ✅ |
-| CP-20 | Notificación | Inscripción exitosa | Inscribir estudiante. | El estudiante recibe una notificación. | ✅ |
+| CP-20 | Notificación | Inscripción exitosa o evento académico | Inscribir estudiante; guardar nota, calificar entrega o programar videollamada. | El estudiante recibe la notificación, puede listarla, marcarla como leída y abrir su URL de destino. | ✅ |
 
 **Evidencia:** `api/v1/inscripciones.php`, `config/config.php::notificar()`, rama `feature/UV-104-creditos-minimos`.
 
@@ -73,9 +73,9 @@ La columna **Estado** refleja la verificación al corte: por ejecución históri
 | CP-22 | Consultar nota | Sesión estudiante | Abrir sección Notas. | El estudiante ve la nota registrada. | ✅ |
 | CP-23 | Promedio | Dos o más notas | Registrar notas y abrir el resumen. | El promedio se calcula correctamente. | ✅ |
 | CP-24 | Campo inválido | Sesión profesor | Enviar nota fuera de rango o campo inexistente. | La API rechaza con error 400 y mensaje claro. | ✅ |
-| CP-25 | Calificar entrega | Entrega cargada | 1. Abrir entregas. 2. Calificar. | La nota se guarda y el archivo se descarga. | ⛔ |
+| CP-25 | Calificar entrega | Entrega cargada | 1. Abrir entregas. 2. Calificar. | La nota se guarda, el archivo se descarga y el estudiante recibe notificación. | ✅ |
 
-**Bloqueo CP-25:** `profesor.php` y `models/Entrega.php` usan `archivoEntrega`; el esquema v8 define `urlArchivo`. El listado y la descarga fallan antes de llegar a la calificación.
+**Observación CP-25 (resuelta):** el listado y la descarga usan `urlArchivo` con compatibilidad para `archivoEntrega`; la calificación valida que la entrega pertenezca a una materia del profesor autenticado (HTTP 403 si no). Verificado el 3 de diciembre de 2026.
 
 ---
 
@@ -87,9 +87,9 @@ La columna **Estado** refleja la verificación al corte: por ejecución históri
 | CP-27 | Sin autenticación | Sin sesión | Llamar un endpoint protegido. | HTTP 401 y `status:"error"`. | ✅ |
 | CP-28 | Rol incorrecto | Sesión de estudiante | Llamar un endpoint de admin. | HTTP 403 y `status:"error"`. | ✅ |
 | CP-29 | Sintaxis PHP | Repositorio completo | Ejecutar `php -l` sobre los archivos de aplicación. | 52/52 sin errores (original y copia). | ✅ |
-| CP-30 | Reproducibilidad | Clon limpio | Seguir el README en una máquina nueva. | El sistema arranca con `config/config.example.php`, `database_v8.sql` y la migración UV-19, sin pasos no documentados. | ✅ |
+| CP-30 | Reproducibilidad | Clon limpio | Seguir el README en una máquina nueva. | El sistema arranca con `config/config.example.php`, `database_v8.sql` y las migraciones 000-005, sin pasos no documentados. | ✅ |
 
-**Observación CP-30 (resuelta):** se agregaron `config/config.example.php` y `config/fix_passwords_v8.sql`, y el README ahora indica `database_v8.sql` + `migracion_uv19_comunicados.sql`. La importación limpia en una base vacía produjo 21 tablas y 9 usuarios (26 nov 2026).
+**Observación CP-30 (resuelta):** se agregaron `config/config.example.php` y `config/fix_passwords_v8.sql`, y el README ahora indica `database_v8.sql` + `migrations/` en orden. La importación limpia en una base vacía produjo 22 tablas de aplicación (23 con `schema_migrations`) y 9 usuarios; la segunda pasada no duplicó nada (26 nov y 3 dic 2026).
 
 ---
 
@@ -115,16 +115,18 @@ La columna **Estado** refleja la verificación al corte: por ejecución históri
 
 **Evidencia:** `04-pruebas/resultados.md` §11 y `03-historias/UV-31-dashboard-directivo.md` §6. Verificado en el proyecto original y en la copia ejecutable el 26 de noviembre de 2026.
 
+**Cobertura adicional (UV-16 y UV-18):** `tests/test_uv16_uv18.py` ejecuta 11 pruebas de videollamadas y notificaciones (permisos, fecha futura, enlace Jitsi, notificación a inscritos, bandeja y marcado de leídas). Resultado: **11/11** el 3 de diciembre de 2026.
+
 ---
 
 ## 9. Resumen
 
 | Estado | Casos | Porcentaje |
 |---|---:|---:|
-| ✅ Aprobado | 35 | 97,2% |
-| 🟡 Aprobado con observación | 1 | 2,8% |
+| ✅ Aprobado | 36 | 100% |
+| 🟡 Aprobado con observación | 0 | 0% |
 | 🔴 Fallido | 0 | 0% |
 | ⛔ Bloqueado | 0 | 0% |
 | **Total** | **36** | **100%** |
 
-Los dos fallos históricos de usuarios (CP-06 y CP-07) y el bloqueo de calificación (CP-25) quedaron cerrados y verificados en original y copia. CP-12 (periodo fijo) y CP-30 (reproducibilidad) quedaron resueltos y verificados. La única observación abierta es CP-13 (columna `archivoEntrega` en el listado de entregas del profesor), sin impacto en UV-31.
+Los dos fallos históricos de usuarios (CP-06 y CP-07) y el bloqueo de calificación (CP-25) quedaron cerrados y verificados en original y copia. CP-12 (periodo fijo), CP-13 (`urlArchivo`) y CP-30 (reproducibilidad) quedaron resueltos y verificados. No quedan observaciones abiertas.

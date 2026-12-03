@@ -35,8 +35,9 @@
 | 24 | Guía de la copia ejecutable | `05-entrega/ejecutable.md` | ✅ |
 | 25 | Guion de Edwin (arquitectura y calificación) | `06-anexos/guion-edwin.md` | ✅ |
 | 26 | Correcciones de la demo (5 fallos) | `06-anexos/correcciones-demo.md` | ✅ |
-| 27 | Migración UV-19 (comunicados) | `config/migracion_uv19_comunicados.sql` | ✅ |
+| 27 | Migraciones versionadas (000-005) | `migrations/` | ✅ |
 | 28 | API de comunicados (UV-19) | `api/v1/comunicados.php` | ✅ |
+| 29 | Suite UV-16/UV-18 | `tests/test_uv16_uv18.py` | ✅ |
 
 ---
 
@@ -60,10 +61,10 @@ Cada ficha de `03-historias/` debe tener:
 | # | Verificación | Comando | Estado |
 |---|---|---|---:|
 | 1 | Sintaxis PHP | `php -l` sobre archivos de aplicación | ✅ 52/52 en original y copia |
-| 2 | Esquema de base | 19 tablas base + 2 de la migración UV-19 = 21 | ✅ |
+| 2 | Esquema de base | 20 tablas base + 2 de UV-19 = 22 (23 con `schema_migrations`) | ✅ |
 | 3 | Contrato JSON | `Controller::ok()` / `error()` | ✅ |
 | 4 | Autenticación por rol | `Controller::requireAuth()` | ✅ |
-| 5 | Suites re-ejecutadas | `pytest` | ⏳ Pendiente (entorno detenido) |
+| 5 | Suites re-ejecutadas | `pytest` | ✅ 70/70 (3 dic 2026): 23 Selenium + 18 API + 18 E2E + 11 UV-16/18 |
 | 6 | Demo verificada en navegador | Manual | ✅ Original y copia (19 nov 2026) |
 | 7 | Videollamada: hora, notificación y sala única | Manual / API | ✅ 200, 403 y sufijo `-2` |
 | 8 | Subida y descarga de material, entrega y grabación | Manual / API | ✅ 200 y `application/pdf` |
@@ -75,8 +76,8 @@ Cada ficha de `03-historias/` debe tener:
 
 | # | Verificación | Estado |
 |---|---|---:|
-| 1 | Conteo de tablas unificado en 21 (19 base + 2 UV-19) | ✅ |
-| 2 | URL del repositorio unificada | ⏳ README y GIT_WORKFLOW difieren. |
+| 1 | Conteo de tablas unificado en 22 (20 base + 2 UV-19) | ✅ |
+| 2 | URL del repositorio unificada | ✅ `github.com/wytreep/univirtual`. |
 | 3 | Fechas de sprint 2026 | ✅ |
 | 4 | Estados de HU coherentes entre matriz, fichas y resultados | ✅ |
 | 5 | Sin referencias a archivos inexistentes | ✅ Se resolvió con `05-entrega/plantillas/`. |
@@ -115,6 +116,7 @@ Cada ficha de `03-historias/` debe tener:
 - [x] Aplicar primero los parches de los cinco fallos de la demo y re-ejecutar la verificación.
 - [x] Declarar UV-9 como cerrada tras propagar el parche al original.
 - [x] Cerrar UV-19 con bandeja, envío por facultad y notificación.
-- [ ] Esperar a la suite E2E para declarar el cierre del Sprint 3.
+- [x] Cerrar UV-16 y UV-18 con suites de aceptación.
+- [x] Versionar las migraciones y la tabla `pruebas`.
 
-**Recomendación:** entregar el avance con la evidencia actual. Los cinco fallos de la demo están corregidos en original y copia; UV-9 y UV-19 están cerradas y verificadas. Los reportes del directivo y las pruebas E2E quedan como deuda declarada.
+**Recomendación:** entregar el avance con la evidencia actual. Los cinco fallos de la demo están corregidos en original y copia; UV-9, UV-16, UV-18, UV-19, UV-27, UV-28 y UV-31 están cerradas y verificadas. Las suites suman 70/70.

@@ -13,7 +13,7 @@
 |---|---|---|---|---|---:|
 | 1 | Casos de uso | `Figura_01_casos_de_uso.png` | Qué hace el sistema y qué puede hacer cada rol. | Todas | 1 min |
 | 2 | Arquitectura | `Figura_02_arquitectura.png` | React + API JSON en PHP + MySQL; separación por capas. | UV-29, UV-30 | 1 min |
-| 3 | Modelo entidad-relación | `Figura_04_modelo_er.png` | Base de datos relacional en 3FN; 19 tablas base + 2 de la migración UV-19. | UV-28 | 1 min |
+| 3 | Modelo entidad-relación | `Figura_04_modelo_er.png` | Base de datos relacional en 3FN; 20 tablas base + 2 de la migración UV-19. | UV-28 | 1 min |
 | 4 | Secuencia de login | `Figura_09_secuencia_login.png` | Autenticación, sesión y redirección por rol. | UV-8 | 1 min |
 | 5 | Secuencia de inscripción | `Figura_10_secuencia_inscripcion.png` | Validación de materia, duplicados y créditos mínimos. | UV-12 | 1 min |
 | 6 | Entrega y calificación | `Figura_11_secuencia_entrega_calificacion.png` | Subida de archivo, calificación y notificación. | UV-11, UV-13 | 1 min |
@@ -47,7 +47,7 @@
 ### 2.3 Modelo entidad-relación — “dónde vive la información”
 
 **Qué decir:**
-> “El modelo parte de `usuarios` y su rol. Alrededor están `facultades`, `carreras`, `estudiantes`, `profesores` y `directivos`. La operación académica está en `materias`, `aulas_virtuales`, `inscripciones`, `materiales`, `actividades` y `entregas`. La comunicación y las videollamadas están en `foros`, `mensajes`, `notificaciones`, `videollamadas` y `grabaciones`. En total son 19 tablas en la versión 8, más 2 de la migración de comunicados (UV-19): 21 en la base en ejecución.”
+> “El modelo parte de `usuarios` y su rol. Alrededor están `facultades`, `carreras`, `estudiantes`, `profesores` y `directivos`. La operación académica está en `materias`, `aulas_virtuales`, `inscripciones`, `materiales`, `actividades` y `entregas`. La comunicación y las videollamadas están en `foros`, `mensajes`, `notificaciones`, `videollamadas` y `grabaciones`. En total son 20 tablas en la versión 8, más 2 de la migración de comunicados (UV-19): 22 en la base en ejecución."
 
 **Mensaje clave:** el esquema soporta el flujo completo y ya incluye las tablas del Sprint 3.
 
@@ -84,19 +84,19 @@
 
 ---
 
-### 2.7 Videollamada — UV-16 (próxima a vencer)
+### 2.7 Videollamada — UV-16 (cerrada)
 
 **Qué decir:**
-> “El profesor programa una videollamada; el backend genera la sala de Jitsi y notifica a los inscritos. El estudiante ve la videollamada en su dashboard, registra asistencia y entra a la sala. Es una de las historias del Sprint 3 que ya tiene avance anticipado, por eso se incluye en este corte.”
+> “El profesor programa una videollamada; el backend genera la sala de Jitsi y notifica a los inscritos. El estudiante ve la videollamada en su dashboard, registra asistencia y entra a la sala. Es una de las historias del Sprint 3, cerrada el 3 de diciembre de 2026.”
 
-**Mensaje clave:** no estamos mostrando solo lo vencido; también lo que vence el 13 de noviembre y ya tiene base funcional.
+**Mensaje clave:** las cuatro historias del Sprint 3 quedaron cerradas y verificadas.
 
 ---
 
 ### 2.8 Gantt de sprints — “dónde estamos”
 
 **Qué decir:**
-> “El Gantt ubica los cuatro sprints. El corte del 31 de octubre cierra Sprint 1 y 2; el 13 de noviembre vence el Sprint 3. La entrega se concentra en las HUs vencidas y en las próximas a vencer, no en todos los compromisos de todos los sprints. Por eso hay 13 HUs vencidas y 4 próximas, con avance medido.”
+> “El Gantt ubica los cuatro sprints. El corte del 31 de octubre cierra Sprint 1 y 2; el 13 de noviembre vencía el Sprint 3, que quedó cerrado el 3 de diciembre. La entrega se concentra en las HUs vencidas y en el Sprint 3, con avance medido.”
 
 **Mensaje clave:** el alcance es por historia y por fecha, no por “sprint completo”.
 
@@ -112,7 +112,7 @@ Si el tiempo es corto, mostrar solo estas cuatro:
 4. **Gantt** — alcance y fechas.
 
 Cerrar con:
-> “De las 13 HUs vencidas, 8 están cerradas y 5 tienen observaciones no bloqueantes; la corrección de UV-9 ya está aplicada y verificada en el original y en la copia. De las 4 próximas, UV-19 está cerrada y las otras 3 tienen avance anticipado.”
+> “De las 13 HUs vencidas, 12 están cerradas y UV-30 tiene una observación de mantenibilidad no bloqueante; la corrección de UV-9 ya está aplicada y verificada en el original y en la copia. Las 4 del Sprint 3 están cerradas.”
 
 ---
 
@@ -123,11 +123,11 @@ Cerrar con:
 | UV-8 | ✅ Cerrada | Login y redirección por rol verificados. |
 | UV-9 | ✅ Cerrada | Creación de los cuatro roles verificada en el original y en la copia. |
 | UV-10 | ✅ Cerrada | Dashboard del estudiante con datos reales. |
-| UV-11 | 🟡 Con observaciones | Funciona; faltan detalles de mantenibilidad. |
+| UV-11 | ✅ Cerrada | Dashboard y listado de entregas con `urlArchivo`; suites aprobadas. |
 | UV-12 | ✅ Cerrada | Inscripción y validación de créditos. |
-| UV-13 | 🟡 Con observaciones | Registro de notas funciona; se añadió validación de propiedad. |
-| UV-16 | 🟡 Avance anticipado | Jitsi y notificaciones operativos en su alcance actual. |
-| UV-18 | 🟡 Avance anticipado | Notificaciones por evento y polling. |
+| UV-13 | ✅ Cerrada | Registro de notas con validación de propiedad y suites aprobadas. |
+| UV-16 | ✅ Cerrada | Jitsi, permisos y notificación cubiertos por `tests/test_uv16_uv18.py`. |
+| UV-18 | ✅ Cerrada | Notificaciones por evento y polling cubiertos por `tests/test_uv16_uv18.py`. |
 | UV-19 | ✅ Cerrada | Envío del directivo por facultad y público, bandeja y notificación; verificada en original y copia. |
 | UV-31 | ✅ Cerrada | Resumen y listados segmentados por facultad, reportes por carrera/materia/profesor, notas, asistencia y periodo dinámico; verificada en original y copia. |
 
@@ -153,7 +153,7 @@ Para una defensa técnica, usar:
 - `fuentes/diagramas_grupo_f.puml` — 6 diagramas v8 (arquitectura, modelos, controladores, vistas, casos de uso y ER).
 
 Si el docente pregunta por la diferencia, responder:
-> “Los PNG son la vista conceptual del diseño; el código y el script SQL v8 son la fuente de verdad. La versión 8 agregó facultades, carreras, configuración y grabaciones, y pasó de 17 a 19 tablas; la migración de UV-19 sumó 2 más.”
+> “Los PNG son la vista conceptual del diseño; el código y el script SQL v8 son la fuente de verdad. La versión 8 agregó facultades, carreras, configuración, grabaciones y la tabla de pruebas, y pasó de 17 a 20 tablas; la migración de UV-19 sumó 2 más."
 
 ---
 

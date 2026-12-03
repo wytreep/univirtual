@@ -28,7 +28,7 @@ Además, se documenta el **avance de las 4 historias del Sprint 3** (próximas a
 | HU vencidas completamente cerradas | 8 |
 | HU vencidas con observaciones no bloqueantes | 5 |
 | HU vencidas en corrección | 0 |
-| HU próximas a vencer (Sprint 3) | 4 (1 completada + 3 con avance, promedio 86%) |
+| HU próximas a vencer (Sprint 3) | 4 (4 completadas, 100%) |
 | Cobertura documental | 100% (17/17 con ficha y avance) |
 | Archivos PHP con sintaxis válida | 52/52 de aplicación (original y copia; 61 históricos con `test-files/` y `scripts/`) |
 | Roles implementados | 4 (admin, directivo, profesor, estudiante) |
@@ -79,12 +79,12 @@ Además, se documenta el **avance de las 4 historias del Sprint 3** (próximas a
 
 1. **Autenticación con cuatro roles y redirección automática.** Login con bcrypt, regeneración de sesión, control de cuentas activas y separación de dashboards por rol.
 2. **Documentación de producto completa.** Por primera vez el proyecto cuenta con PRD, SRS IEEE 830, arquitectura y ADRs en un mismo lugar y alineados con el código.
-3. **Base de datos normalizada y reproducible.** Esquema v8 con 19 tablas base más 2 de la migración UV-19 (21 en ejecución), claves foráneas, índices y datos semilla; modelo ER documentado.
+3. **Base de datos normalizada y reproducible.** Esquema v8 con 20 tablas base más 2 de la migración UV-19 (22 en ejecución, 23 con `schema_migrations`), claves foráneas, índices y datos semilla; modelo ER documentado.
 4. **Backend POO con API JSON.** `db()` singleton, autoload de modelos, `Controller` abstracto, respuestas `{status, data, mensaje}` y controladores por dominio.
 5. **Dashboards React funcionales.** Estudiante y profesor consumen la API con `fetch` y `credentials: 'include'`, sobre un sistema de diseño compartido (`panel.css`).
 6. **Núcleo académico operativo.** Inscripciones con validación de créditos mínimos, registro de notas por parciales y notificaciones automáticas.
 7. **Cultura de pruebas.** Suite Selenium con 23 pruebas aprobadas y suites de API/E2E preparadas para la siguiente fase.
-8. **Avance anticipado del Sprint 3.** Videollamadas (Jitsi), notificaciones con polling de 30s y dashboard del directivo ya avanzaron sin haberse comprometido formalmente; se documentan como muestra del ritmo del equipo y del avance real.
+8. **Sprint 3 cerrado.** Videollamadas (Jitsi), notificaciones con polling de 30s, mensajería del directivo y dashboard del directivo quedaron implementados y verificados; UV-16 y UV-18 cerraron con suite propia el 3 de diciembre de 2026.
 9. **Corrección de los cinco fallos de la demo.** Zona horaria, `creado_en`, sala única, `urlArchivo` y columnas inexistentes quedaron corregidos y probados en original y copia; el detalle está en `06-anexos/correcciones-demo.md`.
 
 ---
@@ -106,14 +106,14 @@ El detalle, la causa raíz y el parche propuesto de cada hallazgo están en `05-
 
 ## 6. Decisión recomendada
 
-**Entregar el avance con salvedades documentadas.** La base es sólida y demuestra el avance de las historias vencidas (sprints 1 y 2) más el avance anticipado de las próximas (Sprint 3). Antes de la demo se recomienda:
+**Entregar el avance con la evidencia actual.** La base es sólida y demuestra el cierre de las historias vencidas (sprints 1 y 2) y de las cuatro del Sprint 3. Antes de la demo se recomienda:
 
-1. Para el entorno de demo: la base `univirtual_sprints12` ya está importada, con la migración UV-19 aplicada y la entrega pendiente de Laura para demostrar la calificación. Si se monta el ZIP en otro equipo, importar `config/database_v8.sql`, `config/migracion_uv19_comunicados.sql` y `config/fix_passwords.sql`.
+1. Para el entorno de demo: la base `univirtual_sprints12` ya está importada, con las migraciones 000-005 aplicadas y la entrega pendiente de Laura para demostrar la calificación. Si se monta el ZIP en otro equipo, importar `config/database_v8.sql` y las migraciones de `migrations/` en orden.
 2. Re-ejecutar la suite Selenium y anexar el reporte actualizado.
 3. Usar el guion de demo actualizado, que incluye la creación de usuarios, la calificación en vivo, la mensajería del directivo y el recorrido por UV-16, UV-18 y UV-31.
 4. Los cinco fallos de la demo ya están cerrados; no se presentan como pendientes.
 
-Si el docente exige el 100% de las historias cerradas, las 13 vencidas ya están sin bloqueos funcionales. Las 3 historias restantes del Sprint 3 conservan deuda de pruebas y reportes, declarada en sus fichas.
+Si el docente exige el 100% de las historias cerradas, las 13 vencidas están sin bloqueos funcionales y las 4 del Sprint 3 quedaron cerradas y verificadas. UV-30 conserva una observación de mantenibilidad (componentes compartidos), no de funcionalidad.
 
 ---
 
@@ -121,11 +121,11 @@ Si el docente exige el 100% de las historias cerradas, las 13 vencidas ya están
 
 | Prioridad | Acción | HU relacionada |
 |---|---|---|
-| 1 | Formalizar casos CP y pruebas de videollamadas y notificaciones. | UV-16, UV-18 |
-| 2 | Unificar el esquema: `urlArchivo`, `idCarrera`, `creditos_aprobados`. | UV-28 / refactor |
+| 1 | Formalizar casos CP y pruebas de videollamadas y notificaciones. | ✅ UV-16, UV-18 |
+| 2 | Unificar el esquema: `urlArchivo`, `idCarrera`, `creditos_aprobados`. | ✅ UV-28 |
 | 2 | Extraer componentes React compartidos y un `api` único. | UV-30 / refactor |
-| 3 | Parametrizar `BASE_URL` por entorno. | UV-27 |
+| 3 | Parametrizar `BASE_URL` por entorno. | ✅ UV-27 |
 | 4 | Exportar los reportes del directivo a PDF/XLSX. | UV-20 / UV-21 |
-| 5 | Convertir la suite de pruebas en parte del flujo de entrega. | UV-32 |
+| 5 | Convertir la suite de pruebas en parte del flujo de entrega. | ✅ UV-32 |
 
 Estas acciones son la entrada al refactor de código limpio y arquitectura que se realizará en la siguiente fase.

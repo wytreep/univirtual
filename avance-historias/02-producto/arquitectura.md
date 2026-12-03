@@ -5,7 +5,7 @@
 | Documento | Arquitectura de software |
 | Versión | 1.0 |
 | Fecha | 29 de octubre de 2026 |
-| Alcance | Historias vencidas (sprints 1–2) + avance anticipado del Sprint 3 |
+| Alcance | Historias de los sprints 1–2 + Sprint 3 cerrado (3 dic 2026) |
 | Patrón base | MVC en tres capas + API JSON |
 | Stack | PHP 8 · MySQL 8 · React 18 CDN · Apache/XAMPP |
 
@@ -64,7 +64,7 @@ C4Container
 
     Container(web, "Frontend React", "React 18 + Babel CDN", "SPA embebida en cada dashboard PHP")
     Container(php, "Aplicación PHP", "PHP 8 + Apache", "Vistas, API JSON, controladores y modelos")
-    ContainerDb(db, "Base de datos", "MySQL 8", "21 tablas (19 base + 2 UV-19) en 3FN")
+    ContainerDb(db, "Base de datos", "MySQL 8", "22 tablas (20 base + 2 UV-19) en 3FN")
     Container(files, "Almacenamiento", "Sistema de archivos", "uploads/ materiales, entregas, avatares")
 
     Rel(user, web, "Navega", "HTTPS")

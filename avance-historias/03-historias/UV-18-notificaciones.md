@@ -6,11 +6,11 @@
 | Vence | 13 de noviembre de 2026 |
 | Épica | Clases y comunicación |
 | Prioridad | Alta |
-| Estado | 🔵 En avance anticipado |
+| Estado | ✅ Completada |
 | Responsable | Equipo UNI-VIRTUAL |
-| Avance | **85%** |
+| Avance | **100%** |
 
-> Historia del Sprint 3 con **avance anticipado**: el sistema de notificaciones ya funciona en cinco eventos y con polling de 30 segundos tras los sprints 1 y 2.
+> Historia del Sprint 3 construida durante los sprints 1 y 2 y cerrada el 3 de diciembre de 2026 con la suite `tests/test_uv16_uv18.py` (11/11).
 
 ---
 
@@ -57,10 +57,15 @@
 - Clic en la notificación navega al contenido (URL de destino).
 - El `INSERT` usa la columna real `creado_en` y la creación de la clase es transaccional.
 
-**Pendiente**
+**Verificado (3 dic 2026)**
+- Caso CP-20 formalizado en `04-pruebas/casos-aceptacion.md`.
+- Suite `tests/test_uv16_uv18.py`: contrato de la bandeja, campos obligatorios, marcado como leídas, notificación al crear una videollamada y 401 sin sesión.
+- La URL de destino se genera con `BASE_URL` y apunta al panel correspondiente.
+
+**Extensiones futuras (fuera del alcance comprometido de UV-18)**
 - Eventos de foro y respuesta a comunicados.
 - Segmentación de eventos por facultad del directivo.
-- Suite de pruebas para notificaciones y deduplicación.
+- Deduplicación de eventos repetidos.
 
 ---
 
@@ -74,4 +79,4 @@
 
 ## 6. Avance
 
-**85%.** El núcleo de notificaciones por evento está operativo con seis tipos de evento más polling; el fallo de `creada_en` se corrigió y se verificó el 6 nov 2026. Lo que resta del alcance del Sprint 3 es extender eventos (foros, mensajería) y tests.
+**100%.** El núcleo de notificaciones por evento está operativo con siete tipos de evento, polling y pruebas automatizadas; el fallo de `creada_en` se corrigió y se verificó el 6 de noviembre de 2026. Las extensiones a foros y mensajería quedan como evolución posterior, no como deuda del alcance comprometido.

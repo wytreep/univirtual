@@ -81,9 +81,9 @@
 
 | Estado | Historias | Cantidad |
 |---|---|---:|
-| ✅ Cerradas | UV-8, UV-9, UV-10, UV-12, UV-25, UV-26, UV-29, UV-32 | 8 |
-| 🟡 Con observaciones | UV-11, UV-13, UV-27, UV-28, UV-30 | 5 |
-| ✅/🔵 Próximas (13 nov) | UV-19 (100%), UV-31 (100%), UV-16 (85%), UV-18 (85%) | 4 |
+| ✅ Cerradas | UV-8, UV-9, UV-10, UV-11, UV-12, UV-13, UV-25, UV-26, UV-27, UV-28, UV-29, UV-32 | 12 |
+| 🟡 Con observaciones | UV-30 | 1 |
+| ✅ Sprint 3 | UV-16 (100%), UV-18 (100%), UV-19 (100%), UV-31 (100%) | 4 |
 | **Total** | | **17** |
 
 **Sprints:** Sprint 1 del 1 al 16 de octubre · Sprint 2 del 19 al 30 de octubre · Sprint 3 del 2 al 13 de noviembre.

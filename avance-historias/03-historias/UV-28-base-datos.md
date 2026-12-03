@@ -6,8 +6,9 @@
 | Vence | 9 de octubre de 2026 |
 | Épica | EPIC-09 Base de datos |
 | Prioridad | Alta |
-| Estado | 🟡 Con observaciones |
-| Entregable | `config/database_v8.sql`, `02-producto/modelo-datos.md` |
+| Estado | ✅ Completada |
+| Avance | **100%** |
+| Entregable | `config/database_v8.sql`, `migrations/`, `02-producto/modelo-datos.md` |
 
 ---
 
@@ -100,14 +101,15 @@ El script incluye:
 
 ### Checklist
 
-- [x] 19 tablas base creadas con PK (+2 de UV-19 por migración).
+- [x] 20 tablas base creadas con PK (+2 de UV-19 por migración).
 - [x] Claves foráneas declaradas.
 - [x] Índices en columnas de búsqueda.
 - [x] Datos semilla para los cuatro roles.
 - [x] Modelo documentado con entidades y relaciones.
 - [x] Justificación de 3FN.
-- [ ] Tabla `pruebas` creada por el script.
-- [ ] Código alineado al esquema v8 (sin columnas de la versión anterior).
+- [x] Tabla `pruebas` creada por el script y por `migrations/005_tabla_pruebas.sql`.
+- [x] Código alineado al esquema v8 (sin columnas de la versión anterior).
+- [x] Migraciones incrementales versionadas y probadas en base temporal.
 
 ---
 
@@ -115,19 +117,17 @@ El script incluye:
 
 | # | Observación | Impacto | Recomendación |
 |---|---|---|---|
-| 1 | `models/Prueba.php` y `tests/conftest.py` esperan una tabla `pruebas` que el script no crea. | Medio: el módulo de pruebas no persiste. | Añadir la tabla o retirar el modelo si el módulo no entra al alcance. |
-| 2 | `models/Entrega.php` y tres endpoints usan `archivoEntrega`; el esquema v8 define `urlArchivo`. | Alto: las entregas fallan al guardar y al listar. | Migrar el código a `urlArchivo` (ver UV-09 y UV-11). |
-| 3 | `api/v1/usuarios.php` consulta `programas_academicos` y `e.idPrograma`, que no existen; el esquema usa `carreras` y `idCarrera`. | Alto: el listado de estudiantes por facultad falla. | Corregir el JOIN y el nombre de la columna. |
-| 4 | El README y otros documentos declaran 13 o 17 tablas. | Bajo: inconsistencia documental. | Unificar en 21 (19 base + 2 de UV-19). |
-| 5 | Los hashes de los usuarios semilla no siempre coinciden con `123456`. | Medio: no se puede iniciar sesión tras importar. | Ejecutar `fix_passwords_v8.sql` incluido en `05-entrega/plantillas/`. |
-| 6 | No hay script de migración incremental; solo el `CREATE` completo. | Bajo para el avance; alto en producción. | Añadir migraciones versionadas en el refactor. |
+| 1 | `models/Prueba.php` y `tests/conftest.py` esperan una tabla `pruebas` que el script no crea. | Medio: el módulo de pruebas no persiste. | ✅ Resuelto: tabla en el baseline y migración 005; las suites ya persisten resultados. |
+| 2 | `models/Entrega.php` y tres endpoints usan `archivoEntrega`; el esquema v8 define `urlArchivo`. | Alto: las entregas fallan al guardar y al listar. | ✅ Resuelto: código migrado a `urlArchivo` (UV-09 y UV-11). |
+| 3 | `api/v1/usuarios.php` consulta `programas_academicos` y `e.idPrograma`, que no existen; el esquema usa `carreras` y `idCarrera`. | Alto: el listado de estudiantes por facultad falla. | ✅ Resuelto: JOIN y columnas corregidos a `carreras`/`idCarrera`. |
+| 4 | El README y otros documentos declaran 13 o 17 tablas. | Bajo: inconsistencia documental. | ✅ Resuelto: conteo unificado en 22 (20 base + 2 de UV-19). |
+| 5 | Los hashes de los usuarios semilla no siempre coinciden con `123456`. | Medio: no se puede iniciar sesión tras importar. | ✅ Resuelto: `fix_passwords_v8.sql` versionado como migración 003. |
+| 6 | No hay script de migración incremental; solo el `CREATE` completo. | Bajo para el avance; alto en producción. | ✅ Resuelto: `migrations/` con 000-005, orden, versión e idempotencia. |
 
 ---
 
 ## 6. Avance
 
-**Avance: 85%.** Quedan: referencias del código a columnas/tablas de la versión anterior y la tabla `pruebas` que el modelo espera. La base `univirtual_sprints12` de la copia ejecutable importa limpio (19 tablas base + 2 de UV-19 = 21, 9 usuarios).
+**Avance: 100%.** El esquema v8 tiene 20 tablas base, 2 tablas de UV-19 por migración y `schema_migrations`; el código ya usa `urlArchivo` y `carreras`, y la tabla `pruebas` persiste los resultados de pytest/Selenium. La importación limpia en una base vacía produjo 22 tablas de aplicación (23 con el control de migraciones) y 9 usuarios.
 
-**Cumple parcialmente.** El esquema v8 es sólido: 19 tablas base (21 con la migración UV-19), claves foráneas, índices y datos semilla, con normalización defendible hasta 3FN. No se marca como completo porque el código todavía referencia columnas y una tabla de la versión anterior, y porque falta la tabla `pruebas` que el propio modelo espera.
-
-El script es la fuente de verdad; la deuda está en el código que aún no lo respeta.
+**Cumple.** El script es la fuente de verdad, las migraciones son idempotentes y el modelo documentado coincide con el esquema en ejecución. La normalización se sostiene hasta 3FN.

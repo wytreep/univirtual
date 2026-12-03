@@ -11,7 +11,7 @@
 -- ═══════════════════════════════════════════════════════════════════
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS grabaciones_videollamadas, videollamadas,
+DROP TABLE IF EXISTS pruebas, grabaciones_videollamadas, videollamadas,
   notificaciones, asistencia, mensajes, foros, entregas,
   actividades, materiales, aulas_virtuales, inscripciones,
   materias, profesores, estudiantes, directivos,
@@ -267,6 +267,20 @@ CREATE TABLE grabaciones_videollamadas (
   FOREIGN KEY (subida_por)     REFERENCES usuarios(idUsuario) ON DELETE CASCADE
 );
 
+-- ── PRUEBAS AUTOMATIZADAS ─────────────────────────────────────────
+-- Persistencia de resultados de pytest/Selenium (SCRUM-129/130).
+CREATE TABLE pruebas (
+  idPrueba      INT           AUTO_INCREMENT PRIMARY KEY,
+  nombre_test   VARCHAR(255)  NOT NULL,
+  clase_test    VARCHAR(150)  NOT NULL DEFAULT 'General',
+  estado        ENUM('PASSED','FAILED','ERROR') NOT NULL,
+  duracion_seg  DECIMAL(8,3)  DEFAULT 0,
+  mensaje_error TEXT          DEFAULT NULL,
+  ejecutado_en  TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_pruebas_ejecutado (ejecutado_en),
+  INDEX idx_pruebas_estado (estado)
+);
+
 -- ═══════════════════════════════════════════════════════════════════
 --  DATOS DE PRUEBA
 -- ═══════════════════════════════════════════════════════════════════
@@ -274,9 +288,9 @@ CREATE TABLE grabaciones_videollamadas (
 -- Configuración global
 INSERT INTO configuracion (clave, valor, tipo, descripcion) VALUES
 ('nombre_institucion', 'Institución Universitaria Antonio José Camacho', 'texto', 'Nombre oficial de la institución'),
-('semestre_activo',    '2026-I',  'texto',  'Semestre académico actual'),
+('semestre_activo',    '',       'texto',  'Semestre académico (se calcula en includes/periodo.php)'),
 ('creditos_max_semestre', '20',   'numero', 'Máximo de créditos por semestre'),
-('fecha_inicio_semestre', '2026-01-19', 'texto', 'Fecha de inicio del semestre'),
+('fecha_inicio_semestre', '',     'texto',  'Inicio del semestre (se calcula en includes/periodo.php)'),
 ('notificaciones_email', '0',     'booleano','Enviar notificaciones por email'),
 ('url_jitsi',          'https://meet.jit.si', 'texto', 'Servidor Jitsi para videollamadas');
 

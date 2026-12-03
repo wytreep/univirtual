@@ -12,7 +12,7 @@
 
 ## 1. Objetivo
 
-Verificar que las historias ya vencidas de los sprints 1 y 2 cumplen sus criterios de aceptación, que la API mantiene un contrato JSON estable y que el sistema es reproducible en un entorno XAMPP limpio. Las historias del Sprint 3 (próximas a vencer) se reportan como avance anticipado y se prueban cuando el sprint inicie formalmente.
+Verificar que las historias de los sprints 1, 2 y 3 cumplen sus criterios de aceptación, que la API mantiene un contrato JSON estable y que el sistema es reproducible en un entorno XAMPP limpio. Las historias del Sprint 3 se cerraron el 3 de diciembre de 2026 con la suite `tests/test_uv16_uv18.py`.
 
 ---
 

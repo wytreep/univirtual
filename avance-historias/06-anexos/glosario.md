@@ -1,6 +1,6 @@
 # Glosario
 
-Términos usados en el avance de UNI-VIRTUAL (historias vencidas de los sprints 1 y 2 y avance anticipado del Sprint 3).
+Términos usados en UNI-VIRTUAL (historias de los sprints 1, 2 y 3).
 
 ---
 

@@ -357,6 +357,19 @@ class ProfesorController extends Controller {
         $nota = max(0, min(5, $nota));
 
         $db = db();
+
+        // Verificar que la entrega pertenece a una materia del profesor autenticado.
+        $own = $db->prepare(
+            "SELECT 1
+             FROM entregas e
+             JOIN actividades a      ON e.idActividad = a.idActividad
+             JOIN aulas_virtuales av ON a.idAula = av.idAula
+             JOIN materias m         ON av.idMateria = m.idMateria
+             WHERE e.idEntrega = ? AND m.idProfesor = ?"
+        );
+        $own->execute([$idEntrega, $this->idProf]);
+        if (!$own->fetch()) $this->error('Entrega no encontrada o sin permiso', 403);
+
         $db->prepare("UPDATE entregas SET nota=?, feedback=? WHERE idEntrega=?")
            ->execute([$nota, $feedback, $idEntrega]);
 
@@ -377,7 +390,7 @@ class ProfesorController extends Controller {
                 'Entrega calificada',
                 "Tu entrega \"{$data['titulo']}\" fue calificada: {$nota}/5",
                 'nota',
-                '/univirtual/pages/estudiante/tareas.php'
+                BASE_URL . '/pages/estudiante/tareas.php'
             );
         }
 
@@ -402,8 +415,6 @@ class ProfesorController extends Controller {
             $r->execute([$idEstudiante, $idMateria]);
             $idInsc = (int)($r->fetchColumn() ?: 0);
         }
-        $campo  = $body['campo'] ?? '';
-        $nota   = (float)($body['nota'] ?? 0);
 
         $permitidos = ['nota_parcial1', 'nota_parcial2', 'nota_talleres', 'nota_final'];
         if (!$idInsc || !in_array($campo, $permitidos)) {
@@ -412,6 +423,17 @@ class ProfesorController extends Controller {
 
         $nota = max(0, min(5, $nota));
         $db   = db();
+
+        // Verificar que la inscripción pertenece a una materia del profesor autenticado.
+        $own = $db->prepare(
+            "SELECT 1
+             FROM inscripciones i
+             JOIN materias m ON i.idMateria = m.idMateria
+             WHERE i.idInscripcion = ? AND m.idProfesor = ?"
+        );
+        $own->execute([$idInsc, $this->idProf]);
+        if (!$own->fetch()) $this->error('Inscripción no encontrada o sin permiso', 403);
+
         $db->prepare("UPDATE inscripciones SET {$campo} = ? WHERE idInscripcion = ?")
            ->execute([$nota, $idInsc]);
 
@@ -432,7 +454,7 @@ class ProfesorController extends Controller {
                 'Nota publicada',
                 "Se publicó tu {$campo} en {$data['materia']}: {$nota}/5",
                 'nota',
-                '/univirtual/pages/estudiante/notas.php'
+                BASE_URL . '/pages/estudiante/notas.php'
             );
         }
 
@@ -460,7 +482,7 @@ class ProfesorController extends Controller {
         $body      = $this->getBody();
         $idForo    = (int)($body['idForo'] ?? 0);
         $contenido = trim($body['contenido'] ?? '');
-        $idPadre   = $body['idPadre'] ? (int)$body['idPadre'] : null;
+        $idPadre   = isset($body['idPadre']) ? (int)$body['idPadre'] : null;
 
         if (!$idForo || !$contenido) $this->error('idForo y contenido requeridos');
 

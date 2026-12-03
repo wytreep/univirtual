@@ -36,11 +36,11 @@ class ProfesorView extends View {
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://meet.jit.si/external_api.js"></script>
-<link rel="stylesheet" href="/univirtual/assets/css/panel.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/panel.css">
 </head>
 <body>
 <div id="root"></div>
-<script>window.__S=<?= $s ?>;window.API='/univirtual/api/v1';window.BASE='/univirtual';</script>
+<script>window.__S=<?= $s ?>;window.API='<?= BASE_URL ?>/api/v1';window.BASE='<?= BASE_URL ?>';</script>
 <script type="text/babel">
 const{useState,useEffect,useCallback,useRef}=React;
 const api={
@@ -253,50 +253,77 @@ const Aula=({materia,onBack})=>{
   const[vlActiva,setVlActiva]=useState(null); // Room name de la videollamada activa en el panel → eliminado, ahora es link directo
   const[fmVl,setFmVl]=useState({titulo:'',descripcion:'',programada_en:'',duracion_min:90});
   const cargarVL=useCallback(()=>{
-    fetch(`/univirtual/api/v1/videollamadas.php?action=lista&idMateria=${materia.idMateria}`)
+    fetch(`<?= BASE_URL ?>/api/v1/videollamadas.php?action=lista&idMateria=${materia.idMateria}`)
       .then(r=>r.json()).then(r=>r.status==='ok'&&setVlLista(r.data||[]));
   },[materia]);
   useEffect(()=>{if(tab==='videollamadas')cargarVL();},[tab,cargarVL]);
   const crearVL=async()=>{
     if(!fmVl.titulo||!fmVl.programada_en)return setAlerta({type:'err',msg:'Título y fecha/hora requeridos'});
+    const cuando=new Date(fmVl.programada_en);
+    if(isNaN(cuando.getTime())||cuando<=new Date())return setAlerta({type:'err',msg:'La fecha y hora deben ser futuras'});
     setSaving(true);
-    const r=await fetch('/univirtual/api/v1/videollamadas.php',{
-      method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
-      body:JSON.stringify({action:'crear',idMateria:materia.idMateria,...fmVl})
-    }).then(r=>r.json());
-    setSaving(false);
-    if(r.status==='ok'){setVlModal(false);cargarVL();setAlerta({type:'ok',msg:'Videollamada creada. Estudiantes notificados.'});}
-    else setAlerta({type:'err',msg:r.mensaje});
+    try{
+      const res=await fetch('<?= BASE_URL ?>/api/v1/videollamadas.php',{
+        method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
+        body:JSON.stringify({action:'crear',idMateria:materia.idMateria,...fmVl})
+      });
+      const r=await res.json().catch(()=>({status:'error',mensaje:'Respuesta no válida del servidor'}));
+      if(r.status==='ok'){
+        setVlModal(false);
+        setFmVl({titulo:'',descripcion:'',programada_en:'',duracion_min:90});
+        cargarVL();
+        setAlerta({type:'ok',msg:'Videollamada creada. Estudiantes notificados.'});
+      }else{
+        setAlerta({type:'err',msg:r.mensaje||'No se pudo crear la videollamada'});
+      }
+    }catch(e){
+      setAlerta({type:'err',msg:'No se pudo contactar al servidor. Revisa la conexión.'});
+    }finally{
+      setSaving(false);
+    }
   };
   const finalizarVL=async(idVideoLlamada)=>{
-    await fetch('/univirtual/api/v1/videollamadas.php',{
-      method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
-      body:JSON.stringify({action:'finalizar',idVideoLlamada})
-    }).then(r=>r.json());
-    cargarVL();
+    try{
+      const r=await fetch('<?= BASE_URL ?>/api/v1/videollamadas.php',{
+        method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
+        body:JSON.stringify({action:'finalizar',idVideoLlamada})
+      }).then(r=>r.json());
+      setAlerta(r.status==='ok'?{type:'ok',msg:'Videollamada finalizada'}:{type:'err',msg:r.mensaje||'No se pudo finalizar'});
+      cargarVL();
+    }catch(e){setAlerta({type:'err',msg:'No se pudo contactar al servidor'});}
   };
   const eliminarVL=async(idVideoLlamada)=>{
     if(!confirm('¿Eliminar esta videollamada?'))return;
-    await fetch('/univirtual/api/v1/videollamadas.php',{
-      method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
-      body:JSON.stringify({action:'eliminar',idVideoLlamada})
-    }).then(r=>r.json());
-    cargarVL();
+    try{
+      const r=await fetch('<?= BASE_URL ?>/api/v1/videollamadas.php',{
+        method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',
+        body:JSON.stringify({action:'eliminar',idVideoLlamada})
+      }).then(r=>r.json());
+      setAlerta(r.status==='ok'?{type:'ok',msg:'Videollamada eliminada'}:{type:'err',msg:r.mensaje||'No se pudo eliminar'});
+      cargarVL();
+    }catch(e){setAlerta({type:'err',msg:'No se pudo contactar al servidor'});}
   };
 
   const subirGrabacion=async(idVideoLlamada,archivo)=>{
+    if(!archivo)return;
+    if(!/.mp4$/i.test(archivo.name))return setAlerta({type:'err',msg:'Solo se permiten archivos .mp4'});
+    if(archivo.size>200*1024*1024)return setAlerta({type:'err',msg:'El video supera el límite de 200 MB'});
     setSaving(true);
-    const fd=new FormData();
-    fd.append('action','subir_grabacion');
-    fd.append('idVideoLlamada',idVideoLlamada);
-    fd.append('idProf',idProf);
-    fd.append('grabacion',archivo);
-    const r=await fetch('/univirtual/api/v1/videollamadas.php',{
-      method:'POST',credentials:'include',body:fd
-    }).then(r=>r.json());
-    setSaving(false);
-    if(r.status==='ok'){cargarVL();setAlerta({type:'ok',msg:'Grabación subida correctamente'});}
-    else setAlerta({type:'err',msg:r.mensaje||'Error al subir grabación'});
+    try{
+      const fd=new FormData();
+      fd.append('action','subir_grabacion');
+      fd.append('idVideoLlamada',idVideoLlamada);
+      fd.append('grabacion',archivo);
+      const r=await fetch('<?= BASE_URL ?>/api/v1/videollamadas.php',{
+        method:'POST',credentials:'include',body:fd
+      }).then(r=>r.json());
+      if(r.status==='ok'){cargarVL();setAlerta({type:'ok',msg:'Grabación subida correctamente'});}
+      else setAlerta({type:'err',msg:r.mensaje||'Error al subir grabación'});
+    }catch(e){
+      setAlerta({type:'err',msg:'No se pudo subir la grabación. Revisa el tamaño del archivo.'});
+    }finally{
+      setSaving(false);
+    }
   };
 
   if(!data)return<Spinner/>;
@@ -333,7 +360,7 @@ const Aula=({materia,onBack})=>{
           <div style={{padding:'14px 18px',display:'flex',alignItems:'center',gap:14}}>
             <div style={{width:40,height:40,borderRadius:9,background:{pdf:'#fdecea',video:'#e8f0fb',presentacion:'#e8f5ee'}[m.tipo]||'var(--bg)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:20}}>{m.tipo==='pdf'?'📄':m.tipo==='video'?'▶️':'📊'}</div>
             <div style={{flex:1}}><div style={{fontWeight:600,fontSize:14}}>{m.titulo}</div><div style={{fontSize:12,color:'var(--muted)'}}>{m.descripcion} · {(m.tamano/1024/1024).toFixed(1)} MB · {m.descargas} descargas</div></div>
-            <a href={`/univirtual/api/descargar.php?id=${m.idMaterial}&tipo=material&preview=1`} className="btn btn-outline btn-sm">⬇ Descargar</a>
+            <a href={`<?= BASE_URL ?>/api/descargar.php?id=${m.idMaterial}&tipo=material&preview=1`} className="btn btn-outline btn-sm">⬇ Descargar</a>
           </div>
         </div>
       ))}
@@ -494,15 +521,16 @@ const Aula=({materia,onBack})=>{
       </div></div>}
 
       {vlLista.map(vl=>{
-        const enCurso=vl.estado==='en_curso';
-        const programada=vl.estado==='programada';
-        const finalizada=vl.estado==='finalizada';
+        const estado=vl.estadoCalculado||vl.estado||'programada';
+        const enCurso=estado==='en_curso';
+        const programada=estado==='programada';
+        const finalizada=estado==='finalizada';
         const badgeStyle={
           en_curso:  {background:'#e8f5ee',color:'#1a7a48',border:'1px solid #a8d5b5'},
           programada:{background:'#eef3fb',color:'#2462b0',border:'1px solid #b8d0f0'},
           finalizada:{background:'#f4f5f8',color:'#6b7a99',border:'1px solid #dde3f0'},
-        }[vl.estado];
-        const badgeTxt={en_curso:'🟢 En curso',programada:'🔵 Programada',finalizada:'⚫ Finalizada'}[vl.estado];
+        }[estado]||{background:'#eef3fb',color:'#2462b0',border:'1px solid #b8d0f0'};
+        const badgeTxt=({en_curso:'🟢 En curso',programada:'🔵 Programada',finalizada:'⚫ Finalizada'})[estado]||'🔵 Programada';
         const fecha=new Date(vl.programada_en);
         const fechaFmt=fecha.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
         const horaFmt=fecha.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
@@ -614,7 +642,7 @@ const Aula=({materia,onBack})=>{
     {modalCalif&&<Modal title={`📝 Calificar: ${modalCalif.estudiante}`} onClose={()=>setModalCalif(null)} footer={<><button className="btn btn-outline" onClick={()=>setModalCalif(null)}>Cancelar</button><button className="btn btn-primary" onClick={califEntrega} disabled={saving}>{saving?'Guardando...':'💾 Guardar Nota'}</button></>}>
       <div className="form-group"><label className="form-label">Nota (0–{modalCalif.puntaje_max||5})</label><input type="number" className="form-input" min={0} max={modalCalif.puntaje_max||5} step={0.1} value={fmCalif.nota} onChange={e=>setFmCalif({...fmCalif,nota:e.target.value})}/></div>
       <div className="form-group"><label className="form-label">Retroalimentación</label><textarea className="form-input" rows={3} value={fmCalif.feedback} onChange={e=>setFmCalif({...fmCalif,feedback:e.target.value})}/></div>
-      {modalCalif.urlArchivo&&<a href={`/univirtual/api/descargar.php?id=${modalCalif.idEntrega}&tipo=entrega&preview=1`} className="btn btn-outline btn-sm" target="_blank">📄 Ver entrega</a>}
+      {modalCalif.urlArchivo&&<a href={`<?= BASE_URL ?>/api/descargar.php?id=${modalCalif.idEntrega}&tipo=entrega&preview=1`} className="btn btn-outline btn-sm" target="_blank">📄 Ver entrega</a>}
     </Modal>}
   </div>;
 };
@@ -661,10 +689,10 @@ const Reportes=()=>{
           <div className="card-header"><span className="card-title">{m.nombre}</span></div>
           <div className="card-body">
             <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
-              <a href={`/univirtual/api/reporte_asistencia.php?idAula=${m.idAula}&formato=xlsx`} target="_blank" className="btn btn-success btn-sm">📊 Asistencia XLSX</a>
-              <a href={`/univirtual/api/reporte_notas.php?idMateria=${m.idMateria}&formato=xlsx`} target="_blank" className="btn btn-success btn-sm">📊 Notas XLSX</a>
-              <a href={`/univirtual/api/reporte_asistencia.php?idAula=${m.idAula}&formato=pdf`} target="_blank" className="btn btn-primary btn-sm">📄 Asistencia PDF</a>
-              <a href={`/univirtual/api/reporte_notas.php?idMateria=${m.idMateria}&formato=pdf`} target="_blank" className="btn btn-primary btn-sm">📄 Notas PDF</a>
+              <a href={`<?= BASE_URL ?>/api/reporte_asistencia.php?idAula=${m.idAula}&formato=xlsx`} target="_blank" className="btn btn-success btn-sm">📊 Asistencia XLSX</a>
+              <a href={`<?= BASE_URL ?>/api/reporte_notas.php?idMateria=${m.idMateria}&formato=xlsx`} target="_blank" className="btn btn-success btn-sm">📊 Notas XLSX</a>
+              <a href={`<?= BASE_URL ?>/api/reporte_asistencia.php?idAula=${m.idAula}&formato=pdf`} target="_blank" className="btn btn-primary btn-sm">📄 Asistencia PDF</a>
+              <a href={`<?= BASE_URL ?>/api/reporte_notas.php?idMateria=${m.idMateria}&formato=pdf`} target="_blank" className="btn btn-primary btn-sm">📄 Notas PDF</a>
             </div>
           </div>
         </div>
@@ -964,7 +992,7 @@ const ProfesorApp=()=>{
           <span className="sb-item-ico">🏫</span><span className="sb-item-lbl" style={{fontSize:12}}>{aulaActiva.nombre.slice(0,20)}</span>
         </div>}
       </nav>
-      <div className="sb-logout"><a href="/univirtual/pages/auth/logout.php" className="sb-logout-btn"><span className="sb-logout-ico">↩</span><span>Cerrar sesión</span></a></div>
+      <div className="sb-logout"><a href="<?= BASE_URL ?>/pages/auth/logout.php" className="sb-logout-btn"><span className="sb-logout-ico">↩</span><span>Cerrar sesión</span></a></div>
     </aside>
     <header className="topbar">
       <div className="tb-left">

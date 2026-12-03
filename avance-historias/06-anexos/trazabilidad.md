@@ -17,7 +17,7 @@
 | UV-9 | Admin activa/desactiva. | CP-09 | `api/v1/usuarios.php` | Inspección | ✅ |
 | UV-9 | Admin elimina (soft delete). | CP-10 | `api/v1/usuarios.php` | Inspección | ✅ |
 | UV-10 | Estudiante ve materias, promedio, asistencia, tareas y notificaciones. | CP-12 | `api/v1/estudiante.php`, `pages/estudiante/dashboard.php`, `includes/periodo.php` | Inspección + `TestEstudiante` | ✅ |
-| UV-11 | Profesor ve materias, estudiantes y entregas. | CP-13 | `api/v1/profesor.php`, `pages/profesor/dashboard.php` | Inspección + `TestProfesor` | 🟡 |
+| UV-11 | Profesor ve materias, estudiantes y entregas. | CP-13 | `api/v1/profesor.php`, `pages/profesor/dashboard.php` | Inspección + `TestProfesor` + API (3 dic 2026) | ✅ |
 | UV-11 | Profesor abre tab de videollamadas. | CP-16 | `api/v1/videollamadas.php` | `TestVideollamadas` | ✅ |
 | UV-12 | Admin inscribe estudiante. | CP-17 | `api/v1/inscripciones.php` | Inspección | ✅ |
 | UV-12 | Admin desinscribe. | CP-18 | `api/v1/inscripciones.php` | Inspección | ✅ |
@@ -31,12 +31,12 @@
 | UV-25 | Existen PRD y SRS IEEE 830. | — | `02-producto/PRD.md`, `02-producto/SRS-IEEE830.md` | Revisión documental | ✅ |
 | UV-26 | Existen arquitectura y ADRs. | — | `02-producto/arquitectura.md`, `02-producto/ADRs.md` | Revisión documental | ✅ |
 | UV-27 | Un tercero clona y ejecuta. | CP-30 | `README.md`, `docs/GIT_WORKFLOW.md` | Inspección | 🟡 |
-| UV-28 | Esquema 3FN con datos semilla. | — | `config/database_v8.sql`, `config/migracion_uv19_comunicados.sql`, `02-producto/modelo-datos.md` | Conteo de 19 base + 2 migración = 21 | 🟡 |
+| UV-28 | Esquema 3FN con datos semilla. | - | `config/database_v8.sql`, `migrations/`, `02-producto/modelo-datos.md` | Conteo de 20 base + 2 migración = 22; migraciones idempotentes | ✅ |
 | UV-29 | Autoload, PDO, clase base y JSON. | CP-26, CP-27, CP-28, CP-29 | `config/config.php`, `api/v1/Controller.php`, `models/Model.php` | `php -l` 52/52 de aplicación | ✅ |
 | UV-30 | Layout React y consumo de API. | CP-11, CP-14, CP-15 | `pages/*/dashboard.php`, `includes/View.php` | Inspección + historial | 🟡 |
 | UV-32 | Plan y casos de aceptación. | CP-01 – CP-34 | `04-pruebas/*` | Este documento | ✅ |
-| UV-16 | Crear, listar, finalizar videollamada Jitsi. | (Sprint 3, sin CP aún) | `api/v1/videollamadas.php`, dashboards | Inspección de código | 🔵 85% |
-| UV-18 | Notificar 5 eventos + polling 30s. | (Sprint 3, sin CP aún) | `notificar()` en `inscripciones.php` y `profesor.php` | Inspección de código | 🔵 85% |
+| UV-16 | Crear, listar, finalizar videollamada Jitsi. | CP-16 | `api/v1/videollamadas.php`, dashboards, `tests/test_uv16_uv18.py` | Suite 6/6 (3 dic 2026) | ✅ 100% |
+| UV-18 | Notificar 7 eventos + polling 30s. | CP-20 | `notificar()` en `inscripciones.php` y `profesor.php`, `tests/test_uv16_uv18.py` | Suite 5/5 (3 dic 2026) | ✅ 100% |
 | UV-19 | Enviar mensajes a estudiantes y profesores de la facultad. | CP-31 | `api/v1/comunicados.php`, `config/migracion_uv19_comunicados.sql`, dashboards | Prueba manual en original y copia (19 nov 2026) | ✅ 100% |
 | UV-31 | Resumen, reportes y segmentación por facultad del directivo. | CP-14, CP-32, CP-33, CP-34 | `api/v1/directivo.php`, `pages/directivo/dashboard.php`, `includes/periodo.php`, `models/Usuario.php`, `models/Materia.php` | Prueba manual en original y copia (26 nov 2026) | ✅ 100% |
 

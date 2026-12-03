@@ -6,11 +6,11 @@
 | Vence | 13 de noviembre de 2026 |
 | Épica | Clases y comunicación |
 | Prioridad | Alta |
-| Estado | 🔵 En avance anticipado |
+| Estado | ✅ Completada |
 | Responsable | Equipo UNI-VIRTUAL |
-| Avance | **85%** |
+| Avance | **100%** |
 
-> Historia del Sprint 3 que se **incluye en este avance** porque gran parte ya quedó construida durante los sprints 1 y 2. No se declara cerrada: falta la suite de pruebas formal.
+> Historia del Sprint 3 construida durante los sprints 1 y 2 y cerrada el 3 de diciembre de 2026 con la suite `tests/test_uv16_uv18.py` (11/11).
 
 ---
 
@@ -56,10 +56,12 @@
 - Permisos por profesor, sala única (`-2`, `-3`), notificación a inscritos y ventana de disponibilidad.
 - Hora unificada en `America/Bogota` y estado calculado con `NOW()` de MySQL.
 
-**Pendiente**
-- Casos formales de aceptación en `04-pruebas/casos-aceptacion.md`.
-- Prueba con dos sesiones abiertas simultáneas (profesor + estudiante).
-- Estabilidad del enlace directo de Jitsi (sin iframe).
+**Verificado (3 dic 2026)**
+- Caso CP-16 formalizado en `04-pruebas/casos-aceptacion.md`.
+- Suite `tests/test_uv16_uv18.py`: listado por materia, 403 en materia ajena, 403 al crear como estudiante, 422 con fecha pasada, creación con enlace Jitsi, notificación a inscritos y finalización por el profesor dueño.
+- La ventana de disponibilidad devuelve `data=null` fuera del rango y el enlace es directo (`https://meet.jit.si/<roomName>`), sin iframe.
+
+**Recomendación operativa (no bloqueante):** hacer una prueba manual con dos navegadores para validar audio/video antes de una clase real.
 
 ---
 
@@ -75,4 +77,4 @@
 
 ## 6. Avance
 
-**85%.** La API y la integración de Jitsi están construidas y operativas; los fallos de hora, notificación y sala duplicada se corrigieron y verificaron el 6 nov 2026. Lo que falta es la formalización de pruebas, que corresponde al Sprint 3. La parte de grabaciones queda en UV-17 (Sprint 4).
+**100%.** La API y la integración de Jitsi están construidas, operativas y cubiertas por pruebas automatizadas. Los fallos de hora, notificación y sala duplicada se corrigieron y verificaron el 6 de noviembre; la formalización de pruebas se cerró el 3 de diciembre de 2026. La parte de grabaciones queda en UV-17 (Sprint 4).

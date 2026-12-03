@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_migrations_004_fix_usuarios_activos_sql", "label": "004_fix_usuarios_activos.sql", "file_type": "code", "source_file": "migrations/004_fix_usuarios_activos.sql", "source_location": null}], "edges": []}

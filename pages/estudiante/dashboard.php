@@ -62,7 +62,7 @@ class EstudianteView extends View
       <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
       <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
       <script src="https://meet.jit.si/external_api.js"></script>
-      <link rel="stylesheet" href="/univirtual/assets/css/panel.css">
+      <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/panel.css">
       <style>
         /* Estilos adicionales específicos del estudiante */
         .ring-container {
@@ -76,7 +76,7 @@ class EstudianteView extends View
 
     <body>
       <div id="root"></div>
-      <script>window.__S = <?= $s ?>; window.API = '/univirtual/api/v1'; window.BASE = '/univirtual';</script>
+      <script>window.__S = <?= $s ?>; window.API = '<?= BASE_URL ?>/api/v1'; window.BASE = '<?= BASE_URL ?>';</script>
       <script type="text/babel">
         const { useState, useEffect, useCallback, useRef } = React;
         const api = {
@@ -331,7 +331,7 @@ class EstudianteView extends View
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-end', flexShrink: 0 }}>
                     {tab === 'pendientes' && diff <= 1 && <span className="tag tag-urgente">Urgente</span>}
                     {tab === 'pendientes' && <button className="btn btn-primary btn-sm" onClick={() => setModal(t)}>📤 Entregar</button>}
-                    {t.enunciado && <a href={`/univirtual/api/descargar.php?id=${t.idActividad}&tipo=enunciado&preview=1`} className="btn btn-outline btn-sm" target="_blank">📄 Enunciado</a>}
+                    {t.enunciado && <a href={`<?= BASE_URL ?>/api/descargar.php?id=${t.idActividad}&tipo=enunciado&preview=1`} className="btn btn-outline btn-sm" target="_blank">📄 Enunciado</a>}
                   </div>
                 </div>
               </div>;
@@ -394,7 +394,7 @@ class EstudianteView extends View
           // ── Videollamadas (solo lectura para estudiante) ─────────────────────────
           const [vlLista, setVlLista] = useState([]);
           const cargarVL = useCallback(() => {
-            fetch(`/univirtual/api/v1/videollamadas.php?action=lista&idMateria=${materia.idMateria}`)
+            fetch(`<?= BASE_URL ?>/api/v1/videollamadas.php?action=lista&idMateria=${materia.idMateria}`)
               .then(r => r.json()).then(r => r.status === 'ok' && setVlLista(r.data || []));
           }, [materia]);
           useEffect(() => { if (tab === 'videollamadas') cargarVL(); }, [tab, cargarVL]);
@@ -453,7 +453,7 @@ class EstudianteView extends View
                   <div style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
                     <div style={{ width: 40, height: 40, borderRadius: 9, background: { pdf: '#fdecea', video: '#e8f0fb', presentacion: '#e8f5ee' }[m.tipo] || 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>{m.tipo === 'pdf' ? '📄' : m.tipo === 'video' ? '▶️' : '📊'}</div>
                     <div style={{ flex: 1 }}><div style={{ fontWeight: 600, fontSize: 14 }}>{m.titulo}</div><div style={{ fontSize: 12, color: 'var(--muted)' }}>{m.descripcion} · {(m.tamano / 1024 / 1024 || 0).toFixed(1)} MB</div></div>
-                    <a href={`/univirtual/api/descargar.php?id=${m.idMaterial}&tipo=material&preview=1`} className="btn btn-primary btn-sm">⬇ Descargar</a>
+                    <a href={`<?= BASE_URL ?>/api/descargar.php?id=${m.idMaterial}&tipo=material&preview=1`} className="btn btn-primary btn-sm">⬇ Descargar</a>
                   </div>
                 </div>
               ))}
@@ -473,7 +473,7 @@ class EstudianteView extends View
                     {a.descripcion && <p style={{ fontSize: 13, color: 'var(--text-lt)', marginTop: 8 }}>{a.descripcion}</p>}
                     {a.feedback && <div style={{ marginTop: 8, background: '#e8f5ee', borderRadius: 7, padding: '8px 12px', fontSize: 12 }}><strong>Retroalimentación:</strong> {a.feedback}</div>}
                     {!entregado && !venc && <button className="btn btn-primary btn-sm" style={{ marginTop: 10 }} onClick={() => setModal(a)}>📤 Entregar</button>}
-                    {a.enunciado && <a href={`/univirtual/api/descargar.php?id=${a.idActividad}&tipo=enunciado&preview=1`} className="btn btn-outline btn-sm" style={{ marginTop: 10, marginLeft: 6 }} target="_blank">📄 Enunciado</a>}
+                    {a.enunciado && <a href={`<?= BASE_URL ?>/api/descargar.php?id=${a.idActividad}&tipo=enunciado&preview=1`} className="btn btn-outline btn-sm" style={{ marginTop: 10, marginLeft: 6 }} target="_blank">📄 Enunciado</a>}
                   </div>
                 </div>;
               })}
@@ -524,14 +524,16 @@ class EstudianteView extends View
               </div></div>}
 
               {vlLista.map(vl => {
-                const enCurso = vl.estado === 'en_curso';
-                const finalizada = vl.estado === 'finalizada';
-                const badgeTxt = { en_curso: '🟢 En curso ahora', programada: '🔵 Programada', finalizada: '⚫ Finalizada' }[vl.estado];
+                const estado = vl.estadoCalculado || vl.estado || 'programada';
+                const enCurso = estado === 'en_curso';
+                const finalizada = estado === 'finalizada';
+                const puedeUnirse = !finalizada && (Number(vl.puedeUnirse) === 1 || vl.puedeUnirse === true);
+                const badgeTxt = { en_curso: '🟢 Disponible ahora', programada: '🔵 Programada', finalizada: '⚫ Finalizada' }[estado] || '🔵 Programada';
                 const badgeStyle = {
                   en_curso: { background: '#e8f5ee', color: '#1a7a48', border: '1px solid #a8d5b5' },
                   programada: { background: '#eef3fb', color: '#2462b0', border: '1px solid #b8d0f0' },
                   finalizada: { background: '#f4f5f8', color: '#6b7a99', border: '1px solid #dde3f0' },
-                }[vl.estado];
+                }[estado] || { background: '#eef3fb', color: '#2462b0', border: '1px solid #b8d0f0' };
                 const fecha = new Date(vl.programada_en);
                 const fechaFmt = fecha.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
                 const horaFmt = fecha.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
@@ -549,10 +551,11 @@ class EstudianteView extends View
                       {vl.descripcion && <div style={{ fontSize: 12, color: 'var(--muted)', paddingLeft: 32, marginBottom: 6 }}>{vl.descripcion}</div>}
                       <div style={{ paddingLeft: 32 }}>
                         <span style={{ ...badgeStyle, padding: '3px 10px', borderRadius: 20, fontSize: 11, fontWeight: 600 }}>{badgeTxt}</span>
-                        {vl.estado === 'programada' && vl.minutosParaInicio > 0 && <span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 10 }}>Empieza en {vl.minutosParaInicio > 59 ? Math.floor(vl.minutosParaInicio / 60) + 'h ' + vl.minutosParaInicio % 60 + 'min' : vl.minutosParaInicio + ' min'}</span>}
+                        {estado === 'programada' && vl.minutosParaInicio > 0 && <span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 10 }}>Empieza en {vl.minutosParaInicio > 59 ? Math.floor(vl.minutosParaInicio / 60) + 'h ' + vl.minutosParaInicio % 60 + 'min' : vl.minutosParaInicio + ' min'}</span>}
+                        {!finalizada && !puedeUnirse && <span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 10 }}>El enlace se habilita 10 minutos antes</span>}
                       </div>
                     </div>
-                    {!finalizada && <a
+                    {puedeUnirse && <a
                       href={`https://meet.jit.si/${vl.roomName}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -852,7 +855,7 @@ class EstudianteView extends View
                   {n.badge > 0 && <span className="sb-badge">{n.badge}</span>}
                 </div>)}
               </nav>
-              <div className="sb-logout"><a href="/univirtual/pages/auth/logout.php" className="sb-logout-btn"><span className="sb-logout-ico">↩</span><span>Cerrar sesión</span></a></div>
+              <div className="sb-logout"><a href="<?= BASE_URL ?>/pages/auth/logout.php" className="sb-logout-btn"><span className="sb-logout-ico">↩</span><span>Cerrar sesión</span></a></div>
             </aside>
             <header className="topbar">
               <div className="tb-left">

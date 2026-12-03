@@ -78,7 +78,7 @@ univirtual/
 ├── config/
 │   ├── config.php             (NO en git — ver config.example.php)
 │   ├── config.example.php     (plantilla de configuración)
-│   ├── database_v8.sql        (schema MySQL — 17 tablas)
+│   ├── database_v8.sql        (schema MySQL - 20 tablas base)
 │   └── fix_passwords_v8.sql   (hashes correctos de 123456)
 ├── includes/
 │   ├── auth.php               (requireLogin, requireNivel)

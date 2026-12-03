@@ -18,12 +18,12 @@ Este documento concentra los hallazgos que no se corrigieron en la fase document
 | R-05 | Usuarios semilla no inician sesión por hash distinto. | Media | Alto | 🟡 Mitigado | Ejecutar `fix_passwords_v8.sql`. |
 | R-06 | Excepción no controlada devuelve HTML y rompe el contrato JSON. | Media | Medio | Media | Manejador global de excepciones. |
 | R-07 | CORS fijo en `http://localhost`. | Media | Medio | Media | Origen configurable por entorno. |
-| R-08 | URL de API hardcodeada en los cuatro dashboards. | Alta | Medio | 🟡 Mitigado | Los dashboards usan `BASE_URL`; quedan literales históricos por revisar. |
+| R-08 | URL de API hardcodeada en los dashboards. | Alta | Medio | ✅ Resuelto | Los cuatro dashboards usan `BASE_URL`; sin literales de aplicación al 3 dic 2026. |
 | R-09 | Periodo académico fijo (`2026-I`) y semana fija. | Alta | Medio | ✅ Resuelto | `includes/periodo.php` calcula etiqueta, inicio y semana (UV-31). |
-| R-10 | `guardarNota` no verifica que la materia pertenezca al profesor. | Media | Alto | ✅ Resuelto | Validación de propiedad aplicada y probada (403). |
+| R-10 | `guardarNota` no verifica que la materia pertenezca al profesor. | Media | Alto | ✅ Resuelto | Validación de propiedad aplicada en original y copia; probada con HTTP 403 (3 dic 2026). |
 | R-11 | Autoload por `glob` carga todos los modelos. | Alta | Bajo | Baja | `spl_autoload_register`. |
 | R-12 | Babel transforma JSX en el navegador. | Alta | Bajo | Baja | Precompilar o usar `htm`. |
-| R-13 | No hay migraciones incrementales. | Media | Alto | 🟡 Parcial | Existe `config/migracion_uv19_comunicados.sql`; falta carpeta `migrations/` versionada. |
+| R-13 | No hay migraciones incrementales. | Media | Alto | ✅ Resuelto | Carpeta `migrations/` versionada con 000-005, tabla `schema_migrations` e idempotencia probada (3 dic 2026). |
 | R-14 | No hay `LICENSE` ni `CONTRIBUTING.md`. | Baja | Bajo | Baja | Añadir si se exige. |
 
 > **UV-19 ya no es un riesgo abierto:** se cerró el 19 de noviembre de 2026 con las tablas `comunicados` y `comunicado_destinatarios`, el controlador `api/v1/comunicados.php` y la bandeja en los tres paneles.
@@ -37,9 +37,9 @@ Este documento concentra los hallazgos que no se corrigieron en la fase document
 | Deuda | Archivo | Acción |
 |---|---|---|
 | Columna `archivoEntrega` vs `urlArchivo`. | `models/Entrega.php`, `api/v1/estudiante.php`, `api/v1/profesor.php` | ✅ Unificado en `urlArchivo`. |
-| Tabla `pruebas` ausente. | `config/database_v8.sql`, `models/Prueba.php` | Crear tabla o retirar el modelo. |
+| Tabla `pruebas` ausente. | `config/database_v8.sql`, `models/Prueba.php` | ✅ Creada en el baseline y en `migrations/005_tabla_pruebas.sql`. |
 | JOIN a `programas_academicos`. | `api/v1/usuarios.php` | ✅ Corregido a `carreras`. |
-| Sin migraciones. | `config/` | 🟡 Existe la migración UV-19; falta carpeta `migrations/` con orden y versión. |
+| Sin migraciones. | `migrations/` | ✅ Carpeta versionada con orden, versión e idempotencia. |
 
 ### 2.2 Backend
 
@@ -49,7 +49,7 @@ Este documento concentra los hallazgos que no se corrigieron en la fase document
 | CORS fijo. | `api/v1/Controller.php` | Leer de configuración. |
 | Sin manejador global de errores. | `config/config.php` | `set_exception_handler`. |
 | `die()` con detalle de conexión. | `config/config.php` | Loguear y mostrar mensaje genérico. |
-| Validación de propiedad en notas. | `api/v1/profesor.php` | Verificar `idProfesor` de la materia. |
+| Validación de propiedad en notas. | `api/v1/profesor.php` | ✅ Verificada y probada con HTTP 403 (3 dic 2026). |
 | Autoload por `glob`. | `config/config.php` | `spl_autoload_register`. |
 | Código repetido de lectura de body y validación. | `api/v1/*.php` | Helpers en `Controller`. |
 
@@ -58,7 +58,7 @@ Este documento concentra los hallazgos que no se corrigieron en la fase document
 | Deuda | Archivo | Acción |
 |---|---|---|
 | Cuatro dashboards duplican layout. | `pages/*/dashboard.php` | Componentes `Layout`, `Sidebar`, `Card`. |
-| URL de API hardcodeada. | `pages/*/dashboard.php` | `window.API = BASE_URL + '/api/v1'`. |
+| URL de API hardcodeada. | `pages/*/dashboard.php` | ✅ Los cuatro dashboards usan `BASE_URL`. |
 | Build de desarrollo de React. | `includes/View.php` | `production.min.js`. |
 | JSX en el navegador. | `pages/*/dashboard.php` | Precompilar. |
 | Estilos en línea. | `pages/*/dashboard.php` | Mover a `panel.css`. |
@@ -68,10 +68,10 @@ Este documento concentra los hallazgos que no se corrigieron en la fase document
 
 | Deuda | Acción |
 |---|---|
-| Conteo de tablas (13/17/21). | Unificado en 21 (19 base + 2 UV-19). |
-| URL del repositorio. | Unificar README y GIT_WORKFLOW. |
-| Archivos referenciados ausentes. | Incluir plantillas. |
-| Reporte de pruebas de abril. | Re-ejecutar y actualizar. |
+| Conteo de tablas (13/17/21). | ✅ Unificado en 22 (20 base + 2 UV-19). |
+| URL del repositorio. | ✅ Unificada en `github.com/wytreep/univirtual`. |
+| Archivos referenciados ausentes. | ✅ Plantillas y migraciones incluidas. |
+| Reporte de pruebas de abril. | ✅ Re-ejecutado: 70/70 pruebas (3 dic 2026). |
 
 ---
 

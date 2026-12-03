@@ -1,5 +1,5 @@
 # UNI-VIRTUAL — Git & GitHub Workflow
-**Repositorio:** github.com/uniajc/univirtual  
+**Repositorio:** github.com/wytreep/univirtual  
 **Rama principal:** `main` | **Rama de desarrollo:** `develop`
 
 ---
@@ -22,7 +22,7 @@ main          ← producción estable (solo merge desde develop vía PR)
 
 ### 1. Clonar y configurar
 ```bash
-git clone https://github.com/uniajc/univirtual.git
+git clone https://github.com/wytreep/univirtual.git
 cd univirtual
 git checkout develop
 git pull origin develop

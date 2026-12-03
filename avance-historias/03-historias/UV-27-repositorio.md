@@ -6,7 +6,8 @@
 | Vence | 9 de octubre de 2026 |
 | Épica | EPIC-08 Documentación |
 | Prioridad | Media |
-| Estado | 🟡 Con observaciones |
+| Estado | ✅ Completada |
+| Avance | **100%** |
 | Entregable | `README.md`, `docs/GIT_WORKFLOW.md`, ramas `main` / `develop` |
 
 ---
@@ -88,9 +89,10 @@ Escenario: Flujo de ramas
 - [x] Convención de ramas documentada.
 - [x] Pasos de clonación e instalación en el README.
 - [x] Script SQL único para crear la base.
-- [ ] Plantilla `config/config.example.php` presente en el repositorio.
-- [ ] Script `fix_passwords_v8.sql` presente en el repositorio.
-- [ ] URL del repositorio consistente en todos los documentos.
+- [x] Plantilla `config/config.example.php` presente en el repositorio.
+- [x] Script `fix_passwords_v8.sql` presente en el repositorio.
+- [x] URL del repositorio consistente en todos los documentos.
+- [x] Migraciones versionadas en `migrations/` con orden y tabla de control.
 
 ---
 
@@ -98,20 +100,18 @@ Escenario: Flujo de ramas
 
 | # | Observación | Impacto | Recomendación |
 |---|---|---|---|
-| 1 | El README referencia `config/config.example.php`, pero el archivo no existe. | Alto: un tercero no puede configurar sin copiar el archivo real (que está en `.gitignore`). | Crear `config/config.example.php` con valores de ejemplo. Se entrega en `05-entrega/plantillas/`. |
-| 2 | La documentación menciona `fix_passwords_v8.sql` para regenerar hashes, pero no está en el repositorio. | Medio: los usuarios semilla pueden no iniciar sesión tras un import. | Incluir el script con el hash bcrypt verificado. Se entrega en `05-entrega/plantillas/`. |
-| 3 | `docs/GIT_WORKFLOW.md` usa `github.com/uniajc/univirtual`; el remoto real apunta a otra cuenta. | Bajo: confusión al clonar. | Unificar la URL en README y GIT_WORKFLOW. |
-| 4 | `main` está por delante de `develop` en actividad reciente; `develop` quedó en julio. | Medio: el flujo documentado no refleja la operación real. | Reintegrar `main` → `develop` y retomar el flujo por PR. |
-| 5 | El README declara “13 tablas”; el esquema v8 crea 19. | Bajo: inconsistencia documental. | Corregir el conteo a 19. |
-| 6 | La rama `feature/UV-104-creditos-minimos` sigue publicada aunque ya fue integrada. | Bajo: ruido en el repositorio. | Eliminar la rama remota tras verificar el merge. |
-| 7 | No hay archivo `LICENSE` ni `CONTRIBUTING.md`. | Bajo: el docente puede solicitarlos. | Añadir si el entregable lo exige. |
+| 1 | El README referencia `config/config.example.php`, pero el archivo no existe. | Alto: un tercero no puede configurar sin copiar el archivo real (que está en `.gitignore`). | ✅ Resuelto: `config/config.example.php` está versionado. |
+| 2 | La documentación menciona `fix_passwords_v8.sql` para regenerar hashes, pero no está en el repositorio. | Medio: los usuarios semilla pueden no iniciar sesión tras un import. | ✅ Resuelto: `config/fix_passwords_v8.sql` está versionado y es la migración 003. |
+| 3 | `docs/GIT_WORKFLOW.md` usa `github.com/uniajc/univirtual`; el remoto real apunta a otra cuenta. | Bajo: confusión al clonar. | ✅ Resuelto: README y GIT_WORKFLOW usan `github.com/wytreep/univirtual`. |
+| 4 | `main` está por delante de `develop` en actividad reciente; `develop` quedó en julio. | Medio: el flujo documentado no refleja la operación real. | ✅ Resuelto: `develop` se actualizó por fast-forward desde `main`. |
+| 5 | El README declara “13 tablas”; el esquema v8 crea 20. | Bajo: inconsistencia documental. | ✅ Resuelto: conteo unificado en 22 tablas de aplicación (20 base + 2 UV-19). |
+| 6 | La rama `feature/UV-104-creditos-minimos` sigue publicada aunque ya fue integrada. | Bajo: ruido en el repositorio. | Aceptada como rama histórica; no bloquea la entrega ni el flujo de `main`. |
+| 7 | No hay archivo `LICENSE` ni `CONTRIBUTING.md`. | Bajo: el docente puede solicitarlos. | Fuera del alcance de este avance; se añadirá si el entregable lo exige. |
 
 ---
 
 ## 6. Avance
 
-**Avance: 85%.** Quedan: URL distinta en `README.md` frente al remoto, `config.example.php` y `fix_passwords_v8.sql` entregados en `05-entrega/plantillas/` pero aún integrados al repo, y `develop` rezagado desde el 25 de julio.
+**Avance: 100%.** El repositorio tiene las ramas `main` y `develop` sincronizadas, un flujo documentado, `config.example.php`, `fix_passwords_v8.sql`, migraciones versionadas y un README con la URL real del remoto y los pasos de instalación actualizados.
 
-**Cumple parcialmente.** El repositorio existe, tiene ramas y un flujo documentado, y el README explica la instalación. No cumple al 100% porque faltan dos archivos que la propia documentación referencia (`config.example.php` y `fix_passwords_v8.sql`) y porque hay inconsistencias de URL y de conteo de tablas.
-
-La brecha es de empaquetado, no de arquitectura: se cierra copiando las dos plantillas incluidas en `05-entrega/plantillas/` y corrigiendo el README.
+**Cumple.** Un tercero puede clonar, configurar, importar el esquema base, aplicar las migraciones y ejecutar el proyecto en XAMPP sin pasos no documentados. Las observaciones 6 y 7 son de higiene opcional y no afectan la reproducibilidad.

@@ -86,21 +86,26 @@ Reiniciar Apache después de cambiar `php.ini`.
 2. Pestaña **Importar**.
 3. Seleccionar `config/database_v8.sql`.
 4. Ejecutar.
-5. Importar `config/migracion_uv19_comunicados.sql`.
-6. Verificar que aparecen 21 tablas (19 base + 2 de UV-19).
+5. Importar, en orden, `migrations/000_create_schema_migrations.sql` y `001` a `005`.
+6. Verificar que aparecen 22 tablas de aplicación (23 con `schema_migrations`).
 
 ### Opción B — MySQL Workbench
 
 1. Conectar a `127.0.0.1:3307`, usuario `root`.
 2. Abrir `config/database_v8.sql`.
 3. Ejecutar todo (`Ctrl + Shift + Enter`).
-4. Abrir `config/migracion_uv19_comunicados.sql` y ejecutarlo.
+4. Abrir y ejecutar las migraciones de `migrations/` en orden (000 a 005).
 
 ### Opción C — Línea de comandos
 
 ```bash
-C:\xampp\mysql\bin\mysql.exe -u root -P 3307 < config\database_v8.sql
-C:\xampp\mysql\bin\mysql.exe -u root -P 3307 < config\migracion_uv19_comunicados.sql
+C:\xampp\mysql\bin\mysql.exe -u root -P 3307 univirtual < config\database_v8.sql
+C:\xampp\mysql\bin\mysql.exe -u root -P 3307 univirtual < migrations\000_create_schema_migrations.sql
+C:\xampp\mysql\bin\mysql.exe -u root -P 3307 univirtual < migrations\001_uv19_comunicados.sql
+C:\xampp\mysql\bin\mysql.exe -u root -P 3307 univirtual < migrations\002_scrum120_grabaciones.sql
+C:\xampp\mysql\bin\mysql.exe -u root -P 3307 univirtual < migrations\003_fix_passwords_v8.sql
+C:\xampp\mysql\bin\mysql.exe -u root -P 3307 univirtual < migrations\004_fix_usuarios_activos.sql
+C:\xampp\mysql\bin\mysql.exe -u root -P 3307 univirtual < migrations\005_tabla_pruebas.sql
 ```
 
 ---
@@ -251,7 +256,8 @@ univirtual/
 ├── assets/css/             main.css, panel.css
 ├── config/
 │   ├── config.php          Local (no versionado)
-│   └── database_v8.sql     Esquema
+│   └── database_v8.sql     Esquema base
+├── migrations/             Migraciones incrementales 000-005
 ├── includes/               auth.php, View.php, utilidades
 ├── models/                 Modelos por entidad
 ├── pages/                  Vistas por rol
@@ -267,7 +273,7 @@ univirtual/
 - [ ] XAMPP con Apache y MySQL activos.
 - [ ] Proyecto en `C:\xampp\htdocs\univirtual`.
 - [ ] `config/config.php` creado y con puerto 3307.
-- [ ] Base `univirtual` importada con 21 tablas (19 base + 2 de UV-19).
+- [ ] Base `univirtual` importada con 22 tablas de aplicación (20 base + 2 de UV-19).
 - [ ] Hashes regenerados.
 - [ ] `uploads/` con permisos de escritura.
 - [ ] Login de los cuatro roles probado.

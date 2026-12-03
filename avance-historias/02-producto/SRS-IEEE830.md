@@ -7,7 +7,7 @@
 | Versión | 1.0 |
 | Fecha | 29 de octubre de 2026 |
 | Estándar | IEEE 830-1998 (adaptado) |
-| Alcance | Historias vencidas (sprints 1–2) + avance anticipado del Sprint 3 |
+| Alcance | Historias de los sprints 1–2 + Sprint 3 cerrado (3 dic 2026) |
 | Documento padre | `PRD.md` |
 
 ---
@@ -16,7 +16,7 @@
 
 ### 1.1 Propósito
 
-Especificar de forma verificable los requisitos funcionales y no funcionales de UNI-VIRTUAL para las historias vencidas de los sprints 1 y 2 y el avance anticipado del Sprint 3, de modo que sirvan como contrato entre el equipo de desarrollo, el Product Owner y la evaluación académica.
+Especificar de forma verificable los requisitos funcionales y no funcionales de UNI-VIRTUAL para las historias de los sprints 1 y 2 y el Sprint 3, de modo que sirvan como contrato entre el equipo de desarrollo, el Product Owner y la evaluación académica.
 
 ### 1.2 Alcance del sistema
 
@@ -69,7 +69,7 @@ Navegador (React 18 CDN)
 Apache + PHP 8 (API JSON + vistas)
         │  PDO preparado
         ▼
-MySQL 8 (21 tablas: 19 base + 2 de UV-19, 3FN)
+MySQL 8 (22 tablas: 20 base + 2 de UV-19, 3FN)
         │
         ├── uploads/ (materiales, entregas, avatares)
         └── Jitsi Meet (link externo, Sprint 3)
@@ -380,7 +380,7 @@ El sistema debe operar sobre un esquema MySQL 8 en 3FN, con integridad referenci
 
 **Criterios de aceptación**
 
-- 19 tablas base + 2 de la migración UV-19 creadas sin errores.
+- 20 tablas base + 2 de la migración UV-19 creadas sin errores.
 - Claves foráneas activas.
 - Datos semilla suficientes para iniciar sesión y demostrar el flujo.
 - Script idempotente (`DROP TABLE IF EXISTS`).
@@ -494,7 +494,7 @@ El proyecto debe tener un plan de pruebas y casos de aceptación ejecutables.
 | UV-25 | — | `PRD.md`, `SRS-IEEE830.md` | Revisión documental |
 | UV-26 | — | `arquitectura.md`, `ADRs.md` | Revisión documental |
 | UV-27 | RF-12 | `README.md`, `docs/GIT_WORKFLOW.md` | CP-30 |
-| UV-28 | RF-11 | `config/database_v8.sql`, `config/migracion_uv19_comunicados.sql` | Revisión del script (19 base + 2 migración = 21) |
+| UV-28 | RF-11 | `config/database_v8.sql`, `migrations/` | Revisión del script (20 base + 2 migración = 22) |
 | UV-29 | RF-09 | `api/v1/Controller.php`, `models/Model.php` | CP-26 a CP-29 |
 | UV-30 | RF-10 | `pages/*/dashboard.php` | CP-11, CP-14, CP-15 |
 | UV-32 | RF-13 | `04-pruebas/` | CP-01 a CP-34 |

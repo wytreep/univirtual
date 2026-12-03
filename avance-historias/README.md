@@ -40,8 +40,8 @@ avance-historias/
 │   ├── UV-11-dashboard-profesor.md
 │   ├── UV-12-inscripciones.md
 │   ├── UV-13-notas.md
-│   ├── UV-16-videollamadas.md        ← Sprint 3 (avance anticipado)
-│   ├── UV-18-notificaciones.md       ← Sprint 3 (avance anticipado)
+│   ├── UV-16-videollamadas.md        ← Sprint 3 (completada)
+│   ├── UV-18-notificaciones.md       ← Sprint 3 (completada)
 │   ├── UV-19-mensajes-directivo.md   ← Sprint 3 (completada)
 │   ├── UV-25-documentacion.md
 │   ├── UV-26-arquitectura.md
@@ -80,18 +80,18 @@ avance-historias/
 
 | Estado | HU | Cantidad |
 |---|---|---:|
-| ✅ Completada (vencidas, 100%) | UV-8, UV-9, UV-10, UV-12, UV-25, UV-26, UV-29, UV-32 | 8 |
-| 🟡 Con observaciones (85–90%) | UV-11, UV-13, UV-27, UV-28, UV-30 | 5 |
+| ✅ Completada (100%) | UV-8, UV-9, UV-10, UV-11, UV-12, UV-13, UV-25, UV-26, UV-27, UV-28, UV-29, UV-32 | 12 |
+| 🟡 Con observaciones (85%) | UV-30 | 1 |
 | 🔴 En corrección | — | 0 |
-| ✅/🔵 Sprint 3 | UV-19 (100%), UV-31 (100%), UV-16 (85%), UV-18 (85%) | 4 |
+| ✅ Sprint 3 | UV-16 (100%), UV-18 (100%), UV-19 (100%), UV-31 (100%) | 4 |
 | **Total** | | **17** |
 
 - **Cobertura documental:** 17/17 HU con ficha, criterios y evidencia.
-- **Cobertura funcional:** las 13 historias vencidas tienen implementación verificable (100%); de las 4 del Sprint 3, UV-19 y UV-31 están cerradas y UV-16 y UV-18 tienen flujo verificable con deuda de pruebas.
+- **Cobertura funcional:** las 13 historias vencidas tienen implementación verificable (100%); las 4 del Sprint 3 quedaron cerradas y verificadas el 3 de diciembre de 2026.
 - **UV-9 cerrada:** la creación de los cuatro roles quedó corregida y verificada el 19 de noviembre de 2026 en el proyecto original y en la copia. El diagnóstico histórico y la evidencia están en [`03-historias/UV-09-crud-usuarios.md`](03-historias/UV-09-crud-usuarios.md).
 - **Correcciones post-demo (6 nov 2026):** se corrigieron y verificaron en el proyecto original y en la copia los cinco fallos observados en clase: zona horaria, columna `creado_en`, `roomName` duplicado, `archivoEntrega` frente a `urlArchivo` y columnas inexistentes en materiales/grabaciones. El detalle está en [`06-anexos/correcciones-demo.md`](06-anexos/correcciones-demo.md).
 - **Verificación estática:** 61 archivos PHP revisados con `php -l`, sin errores de sintaxis (29 oct 2026); los archivos corregidos y los nuevos se validaron el 19 y el 26 nov 2026 (UV-31 y periodo dinámico).
-- **Pruebas automatizadas:** última ejecución registrada 23/23 aprobadas (24 abr 2026, Selenium). La re-ejecución contra el estado actual está pendiente y se describe en [`04-pruebas/resultados.md`](04-pruebas/resultados.md).
+- **Pruebas automatizadas:** 70/70 aprobadas el 3 de diciembre de 2026 (23 Selenium + 18 API + 18 E2E + 11 UV-16/UV-18). El detalle está en [`04-pruebas/resultados.md`](04-pruebas/resultados.md).
 
 > **Lectura recomendada para la entrega:** primero este README, luego `00-resumen-ejecutivo.md`, después `01-gestion/matriz-historias.md` y finalmente las fichas de las HU que se van a demostrar.
 
@@ -106,8 +106,8 @@ avance-historias/
 | UV-8 | Login con redirección por rol | ✅ 100% |
 | UV-25 | PRD y SRS del proyecto (estilo IEEE 830) | ✅ 100% |
 | UV-26 | Documento de arquitectura y ADRs | ✅ 100% |
-| UV-27 | Repositorio, ramas y entorno unificado XAMPP | 🟡 85% |
-| UV-28 | Modelo ER y script SQL 3FN con datos semilla | 🟡 85% |
+| UV-27 | Repositorio, ramas y entorno unificado XAMPP | ✅ 100% |
+| UV-28 | Modelo ER y script SQL 3FN con datos semilla | ✅ 100% |
 | UV-29 | Estructura base del backend (autoload, PDO, clases base, API JSON) | ✅ 100% |
 | UV-30 | Layout base React, componentes compartidos y consumo de API | 🟡 85% |
 
@@ -117,19 +117,19 @@ avance-historias/
 |---|---|---|
 | UV-9 | CRUD de usuarios por Admin | ✅ 100% |
 | UV-10 | Dashboard del Estudiante | ✅ 100% |
-| UV-11 | Dashboard del Profesor | 🟡 90% |
+| UV-11 | Dashboard del Profesor | ✅ 100% |
 | UV-12 | Inscripción de estudiantes a materias | ✅ 100% |
-| UV-13 | Registro y actualización de notas | 🟡 85% |
+| UV-13 | Registro y actualización de notas | ✅ 100% |
 | UV-32 | Plan de pruebas y casos de aceptación | ✅ 100% |
 
-### Sprint 3 — inicia el 2 de noviembre de 2026 (próximas a vencer)
+### Sprint 3 — cerrado el 3 de diciembre de 2026
 
-Estas historias se documentan con su avance real: UV-19 quedó cerrada y las otras tres conservan deuda declarada.
+Las cuatro historias del Sprint 3 quedaron cerradas y verificadas.
 
 | HU | Historia | Avance |
 |---|---|---|
-| UV-16 | Crear y lanzar videollamada por materia (Jitsi) | 🔵 85% |
-| UV-18 | Notificaciones internas por evento académico | 🔵 85% |
+| UV-16 | Crear y lanzar videollamada por materia (Jitsi) | ✅ 100% |
+| UV-18 | Notificaciones internas por evento académico | ✅ 100% |
 | UV-19 | Mensajes del Directivo a estudiantes y profesores | ✅ 100% |
 | UV-31 | Dashboard del Directivo | ✅ 100% |
 
@@ -153,16 +153,15 @@ Estas historias se documentan con su avance real: UV-19 quedó cerrada y las otr
 | ✅ Completada | Implementación, criterios y evidencia presentes; avance 100%. |
 | 🟡 Con observaciones | Funciona, pero tiene deuda técnica, inconsistencia de datos o evidencia parcial. |
 | 🔴 En corrección | No cumple uno o más criterios de aceptación en el estado actual. |
-| 🔵 Avance anticipado | HU del Sprint 3 (próxima); se documenta el avance existente sin declararla cerrada. |
 | ⏳ Pendiente de verificación | El artefacto existe, pero no se ejecutó contra el entorno actual. |
 
 ---
 
 ## 6. Alcance explícito
 
-**Incluido:** las 13 HU vencidas de los sprints 1 y 2 y las 4 HU del Sprint 3 (UV-16, UV-18, UV-19, UV-31). UV-19 y UV-31 están cerradas; UV-16 y UV-18 conservan deuda de pruebas. Documentación de producto, arquitectura, base de datos, evidencias, pruebas y demo.
+**Incluido:** las 13 HU vencidas de los sprints 1 y 2 y las 4 HU del Sprint 3 (UV-16, UV-18, UV-19, UV-31). Las 17 historias incluidas quedaron cerradas o con observaciones no bloqueantes (UV-30). Documentación de producto, arquitectura, base de datos, evidencias, pruebas y demo.
 
-**No incluido:** el cierre formal del Sprint 3 (pruebas de sus HU) y el Sprint 4 (UV-17, UV-20, UV-21, UV-33, UV-34, UV-35). Se referencian en `01-gestion/cronograma.md` solo para mostrar dependencias.
+**No incluido:** el Sprint 4 (UV-17, UV-20, UV-21, UV-33, UV-34, UV-35). Se referencian en `01-gestion/cronograma.md` solo para mostrar dependencias.
 
 ---
 
