@@ -17,15 +17,16 @@ Plataforma web de educación virtual — Institución Universitaria Antonio Jos�
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/uniajc/univirtual.git
+git clone https://github.com/wytreep/univirtual.git
 cd univirtual
 ```
 
 ### 2. Configurar la base de datos
 1. Abrir **phpMyAdmin** → http://localhost/phpmyadmin
 2. Crear base de datos: `univirtual`
-3. Importar el schema: `config/database_v8.sql`
-4. Importar los hashes correctos: `config/fix_passwords_v8.sql`
+3. Importar el schema base: `config/database_v8.sql` (20 tablas base)
+4. Aplicar las migraciones en orden: `migrations/000_create_schema_migrations.sql` hasta `migrations/005_tabla_pruebas.sql` (22 tablas de aplicación + `schema_migrations`)
+5. Verificar/importar los hashes correctos: `config/fix_passwords_v8.sql` (incluido también en `migrations/003_fix_passwords_v8.sql`)
 
 > ⚠️ **IMPORTANTE:** Ejecutar `fix_passwords_v8.sql` DESPUÉS de `database_v8.sql`.  
 > Sin este paso, ningún usuario puede iniciar sesión.
@@ -80,6 +81,7 @@ univirtual/
 │   ├── config.example.php     (plantilla de configuración)
 │   ├── database_v8.sql        (schema MySQL - 20 tablas base)
 │   └── fix_passwords_v8.sql   (hashes correctos de 123456)
+├── migrations/                (migraciones SQL versionadas 000–005)
 ├── includes/
 │   ├── auth.php               (requireLogin, requireNivel)
 │   └── View.php               (clase abstracta base — SCRUM-123)
@@ -96,7 +98,7 @@ univirtual/
 │   ├── profesor/dashboard.php  (ProfesorView)
 │   └── estudiante/dashboard.php (EstudianteView)
 ├── uploads/                   (NO en git — archivos de usuarios)
-└── tests_selenium_v8.py       (suite de testing automatizado)
+└── tests/                     (suites pytest: Selenium, API, E2E y UV-16/18)
 ```
 
 ## Flujo de trabajo Git (Scrum)
@@ -143,11 +145,10 @@ git tag -a v8.0.0 -m "Sprint 5: bugs críticos resueltos, 4 roles, Jitsi Meet"
 git push origin v8.0.0
 ```
 
-## Ejecutar tests Selenium
+## Ejecutar tests
 ```bash
-pip install selenium webdriver-manager requests
-python tests_selenium_v8.py              # Con navegador visible
-python tests_selenium_v8.py --headless   # Sin ventana (CI/CD)
+pip install pytest selenium webdriver-manager requests
+pytest tests/ -q
 ```
 
 > ⚠️ Ejecutar `fix_passwords_v8.sql` antes de los tests.
